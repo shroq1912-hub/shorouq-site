@@ -1887,3 +1887,92 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     setTimeout(applyBlueTheme, 1200);
   });
 </script>
+<style id="shorouq-hide-free-deploy-section">
+  /* إخفاء أي قسم أو عنصر يحتوي على عبارة أدوات إدارة المحتوى والنشر المجاني أو رابط النشر المجاني */
+  a[href="#deploy"],
+  a[href="#publish"],
+  a[href="#free-hosting"],
+  #deploy,
+  #publish,
+  #free-deploy,
+  #cms-tools,
+  section[id*="deploy"],
+  section[id*="publish"],
+  section[id*="cms"] {
+    display: none !important;
+  }
+</style>
+
+<script id="shorouq-hide-free-deploy-script">
+  (function () {
+    var keywords = [
+      "أدوات إدارة المحتوى والنشر المجاني",
+      "تحميل ملف الموقع الجاهز",
+      "Netlify Drop",
+      "GitHub Pages",
+      "Cloudflare Pages",
+      "نسخ احتياطي JSON فوري",
+      "النشر المجاني"
+    ];
+
+    function hideMatchingBlocks() {
+      // إخفاء رابط "النشر المجاني" في شريط التنقل
+      document.querySelectorAll("header a, nav a, a").forEach(function (link) {
+        var t = (link.textContent || "").trim();
+        if (t === "النشر المجاني") {
+          link.style.setProperty("display", "none", "important");
+        }
+      });
+
+      // البحث عن القسم الحاوي لعبارات أدوات النشر المجاني وإخفاؤه بالكامل
+      var candidates = document.querySelectorAll("section, div, article, aside");
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (!el || el === document.body || el === document.documentElement) continue;
+        // تجنب إخفاء الحاويات الكبرى التي تضم كامل الصفحة أو الـ header أو footer
+        if (el.tagName === "HEADER" || el.tagName === "FOOTER" || el.tagName === "MAIN") continue;
+        if (el.querySelector("header") || el.querySelector("footer") || el.querySelector("#shorouqHeroSlider")) continue;
+
+        var text = (el.innerText || el.textContent || "");
+        var matches = 0;
+        for (var k = 0; k < keywords.length; k++) {
+          if (text.indexOf(keywords[k]) !== -1) {
+            matches++;
+          }
+        }
+
+        // إذا احتوى العنصر على عنوان القسم أو على بطاقتين أو أكثر من أدوات النشر المجاني
+        if (
+          text.indexOf("أدوات إدارة المحتوى والنشر المجاني") !== -1 ||
+          matches >= 2
+        ) {
+          // الصعود لأقرب قسم أو حاوية مباشرة تمثل هذا البلوك
+          var target = el.closest("section") || el;
+          if (target && !target.querySelector("#shorouqHeroSlider")) {
+            target.style.setProperty("display", "none", "important");
+          }
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", hideMatchingBlocks);
+    } else {
+      hideMatchingBlocks();
+    }
+
+    setTimeout(hideMatchingBlocks, 300);
+    setTimeout(hideMatchingBlocks, 1000);
+
+    var observer = new MutationObserver(hideMatchingBlocks);
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true });
+    } else {
+      document.addEventListener("DOMContentLoaded", function () {
+        if (document.body) {
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+      });
+    }
+  })();
+</script>
