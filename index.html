@@ -1780,3 +1780,110 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     startAutoPlay();
   });
 </script>
+<style id="shorouq-blue-theme-fix">
+  :root {
+    --primary-green: #0077b6 !important;
+    --secondary-green: #0b2545 !important;
+    --green-50: #f0f7ff !important;
+    --green-100: #dcebfa !important;
+    --green-500: #0077b6 !important;
+    --green-600: #005f99 !important;
+    --green-700: #0b2545 !important;
+    --green-800: #081c34 !important;
+    --emerald-500: #0077b6 !important;
+    --emerald-600: #005f99 !important;
+    --emerald-700: #0b2545 !important;
+  }
+
+  /* تحويل الخلفيات الخضراء في Tailwind أو العناصر المباشرة إلى أزرق مؤسسي واضح */
+  body,
+  .bg-green-50,
+  .bg-green-100,
+  .bg-green-200,
+  .bg-emerald-50,
+  .bg-emerald-100,
+  .bg-lime-50,
+  .bg-teal-50 {
+    background-color: #eef5fc !important;
+  }
+
+  .bg-green-500,
+  .bg-green-600,
+  .bg-emerald-500,
+  .bg-emerald-600,
+  .bg-teal-600 {
+    background-color: #0077b6 !important;
+  }
+
+  .bg-green-700,
+  .bg-green-800,
+  .bg-green-900,
+  .bg-emerald-700,
+  .bg-emerald-800 {
+    background-color: #0b2545 !important;
+  }
+
+  .text-green-600,
+  .text-green-700,
+  .text-green-800,
+  .text-emerald-600,
+  .text-emerald-700 {
+    color: #005f99 !important;
+  }
+
+  .border-green-200,
+  .border-green-300,
+  .border-green-500,
+  .border-emerald-500 {
+    border-color: #2b7bba !important;
+  }
+</style>
+
+<script id="shorouq-blue-background-enforcer">
+  document.addEventListener("DOMContentLoaded", function () {
+    function isGreenish(rgbString) {
+      if (!rgbString) return false;
+      var match = rgbString.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+      if (!match) return false;
+      var r = parseInt(match[1], 10);
+      var g = parseInt(match[2], 10);
+      var b = parseInt(match[3], 10);
+      // رصد درجات الأخضر الظاهرة حيث يتفوق الأخضر بوضوح على الأحمر والأزرق
+      return g > r + 22 && g > b + 12;
+    }
+
+    function applyBlueTheme() {
+      // معالجة خلفية الصفحة الرئيسية
+      var bodyBg = window.getComputedStyle(document.body).backgroundColor;
+      if (isGreenish(bodyBg)) {
+        document.body.style.setProperty("background-color", "#eef5fc", "important");
+      }
+
+      // معالجة أي أقسام أو صناديق أو أزرار تحمل خلفية خضراء
+      var elements = document.querySelectorAll("section, header, footer, div, article, aside, nav, button, a");
+      elements.forEach(function (el) {
+        if (el.closest("#shorouqHeroSlider")) return;
+        var style = window.getComputedStyle(el);
+        var bg = style.backgroundColor;
+        var bgImg = style.backgroundImage;
+
+        if (isGreenish(bg)) {
+          var brightness = (bg.match(/\d+/g) || [0, 0, 0]).map(Number);
+          var avg = (brightness[0] + brightness[1] + brightness[2]) / 3;
+          // إذا كانت الخلفية فاتحة نجعلها أزرق سماوياً فاتحاً واضحاً، وإذا كانت داكنة نجعلها أزرق بحرياً واضحاً
+          var targetBlue = avg > 150 ? "#e8f2fc" : "#0b3c6d";
+          el.style.setProperty("background-color", targetBlue, "important");
+        }
+
+        if (bgImg && bgImg !== "none" && /green|emerald|lime|teal|#16a34a|#15803d|#22c55e|#10b981|#059669/i.test(bgImg)) {
+          el.style.setProperty("background-image", "linear-gradient(135deg, #0b2545 0%, #0077b6 100%)", "important");
+        }
+      });
+    }
+
+    applyBlueTheme();
+    // إعادة الفحص بعد تحميل أي بيانات أو عناصر ديناميكية داخل لوحة الإدارة أو الموقع
+    setTimeout(applyBlueTheme, 400);
+    setTimeout(applyBlueTheme, 1200);
+  });
+</script>
