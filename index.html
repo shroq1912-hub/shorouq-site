@@ -2066,3 +2066,58 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<script id="shorouq-replace-footer-email">
+  (function () {
+    var oldEmail = "info@shorouq-excellence.org";
+    var newEmail = "shroq1912@gmail.com";
+
+    function updateEmails() {
+      if (!document.body) return;
+
+      // 1. إلغاء الصندوق الإضافي الذي أُضيف في أسفل الموقع
+      var extraBox = document.getElementById("shorouqFooterEmailBox");
+      if (extraBox) {
+        extraBox.remove();
+      }
+
+      // 2. تحديث أي رابط mailto قديم
+      document.querySelectorAll("a[href*='" + oldEmail + "']").forEach(function (link) {
+        link.setAttribute("href", "mailto:" + newEmail);
+        if ((link.textContent || "").indexOf(oldEmail) !== -1) {
+          link.textContent = (link.textContent || "").replace(oldEmail, newEmail);
+        }
+      });
+
+      // 3. استبدال نص البريد القديم داخل خانة "ولاية نهر النيل - السودان • البريد:" وفي بقية النصوص
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.indexOf(oldEmail) !== -1) {
+          node.nodeValue = node.nodeValue.split(oldEmail).join(newEmail);
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", updateEmails);
+    } else {
+      updateEmails();
+    }
+
+    setTimeout(updateEmails, 300);
+    setTimeout(updateEmails, 1000);
+
+    var observer = new MutationObserver(updateEmails);
+    function startObserving() {
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+    }
+
+    if (document.body) {
+      startObserving();
+    } else {
+      document.addEventListener("DOMContentLoaded", startObserving);
+    }
+  })();
+</script>
