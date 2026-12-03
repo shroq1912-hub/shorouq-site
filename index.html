@@ -5648,3 +5648,368 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     setTimeout(organizeSectionsAndLists, 1200);
   })();
 </script>
+<style id="shorouq-projects-shir-tsfp-style">
+  /* إخفاء أي خيار أو زر أو نموذج لإضافة نشاط مستقبلي */
+  #shOpenFutureForSelectedBtn,
+  #shAddFutureActivityForm,
+  [data-tab="future"],
+  [data-pane="future"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  #shorouqBottomProjectDetailsBox {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+    direction: rtl;
+    scroll-margin-top: 90px;
+  }
+
+  .sh-bp-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 5px solid #005a9c;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 6px 20px rgba(11, 45, 91, 0.08);
+    color: #0f172a;
+  }
+
+  .sh-bp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sh-bp-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-bp-sub {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .sh-bp-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sh-bp-pill-btn {
+    border: 1px solid #005a9c;
+    background: #f0f9ff;
+    color: #005a9c;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sh-bp-pill-btn.is-selected,
+  .sh-bp-pill-btn:hover {
+    background: #005a9c;
+    color: #ffffff;
+  }
+
+  .sh-bp-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sh-bp-kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .sh-bp-kpi-n {
+    font-size: 20px;
+    font-weight: 800;
+    color: #005a9c;
+  }
+
+  .sh-bp-kpi-l {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .sh-bp-kpi-s {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .sh-bp-grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .sh-bp-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .sh-bp-box h5 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-bp-box ul {
+    margin: 0;
+    padding-right: 18px;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .sh-bp-tbl-wrap {
+    overflow-x: auto;
+  }
+
+  .sh-bp-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  .sh-bp-tbl th,
+  .sh-bp-tbl td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 10px;
+    text-align: right;
+  }
+
+  .sh-bp-tbl th {
+    background: #0b2d5b;
+    color: #ffffff;
+  }
+
+  .sh-bp-tbl tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+</style>
+
+<script id="shorouq-projects-shir-tsfp-script">
+  (function () {
+    function hideFutureActivityControls() {
+      var targets = document.querySelectorAll("button, a, span, div");
+      targets.forEach(function (el) {
+        if (!el || el === document.body || el === document.documentElement) return;
+        var txt = (el.innerText || el.textContent || "").trim();
+        if (txt && txt.indexOf("إضافة نشاط مستقبلي") !== -1 && txt.length < 90) {
+          el.style.setProperty("display", "none", "important");
+          el.style.setProperty("visibility", "hidden", "important");
+        }
+      });
+    }
+
+    var bottomProjects = {
+      shir: {
+        label: "مشروع شير (SHIR / SHARE)",
+        title: "تفاصيل وتقرير إنجاز مشروع شير (SHIR / SHARE)",
+        sub: "تنفيذ: منظمة شروق للتميز | محلية المتمة | مقدَّم إلى المانح — أكتوبر 2026",
+        summary:
+          "يركّز مشروع شير على دعم تغيير السلوك الاجتماعي (SBC) وتعزيز خدمات الصحة والتغذية والتحصين والصحة الإنجابية على مستوى المجتمع في محلية المتمة بولاية نهر النيل، بالشراكة مع إذاعة شندي لبث الرسائل التوعوية.",
+        kpis: [
+          { n: "100%", l: "متوسط الإنجاز", s: "9 / 9 أنشطة مكتملة" },
+          { n: "60", l: "كوادر SBC مدرَّبة", s: "20 تغذية · 20 تحصين · 10 قابلات · 10 SBC" },
+          { n: "2", l: "زيارات إشرافية", s: "وصرف حوافز (4 أشهر + 3 أشهر)" },
+          { n: "1", l: "إذاعة شندي", s: "تدريب وبث رسائل SBC" }
+        ],
+        box1Title: "النطاق الجغرافي والشراكة",
+        box1Items: [
+          "منطقة التنفيذ: محلية المتمة – ولاية نهر النيل.",
+          "الشراكة الإعلامية: إذاعة شندي لبث رسائل تغيير السلوك الاجتماعي (SBC) للمجتمع.",
+          "المحاور: SBC · الصحة · التغذية · التحصين · الصحة الإنجابية."
+        ],
+        box2Title: "منهجية التنفيذ والخطوات القادمة",
+        box2Items: [
+          "صياغة الرسائل (نشاط 1)، بناء القدرات (4 أنشطة)، والمتابعة والدعم (4 أنشطة).",
+          "الخطوات القادمة: تدريبات تنشيطية للكوادر، قياس أثر الرسائل الإذاعية، توسيع التغطية لقرى إضافية، وتوثيق الدروس المستفادة."
+        ],
+        headers: ["#", "النشاط / المؤشر", "الوحدة", "المستهدف", "المنجز", "النسبة", "الحالة"],
+        rows: [
+          ["1", "اجتماع صياغة رسائل SBC", "اجتماع", "1", "1", "100%", "منجز"],
+          ["2", "تدريب فريق إذاعة شندي على رسائل SBC", "تدريب", "1", "1", "100%", "منجز"],
+          ["3", "تدريب كوادر التغذية في معالجة سوء التغذية الحاد المتوسط", "كادر", "20", "20", "100%", "منجز"],
+          ["4", "تدريب كوادر التحصين في التحصين الموسع", "كادر", "20", "20", "100%", "منجز"],
+          ["5", "تدريب القابلات في الصحة الإنجابية", "كادر", "10", "10", "100%", "منجز"],
+          ["6", "الزيارة الإشرافية الأولى", "زيارة", "1", "1", "100%", "منجز"],
+          ["7", "صرف حوافز 4 أشهر", "شهر", "4", "4", "100%", "منجز"],
+          ["8", "الزيارة الإشرافية الثانية", "زيارة", "1", "1", "100%", "منجز"],
+          ["9", "صرف حوافز 3 أشهر", "شهر", "3", "3", "100%", "منجز"]
+        ]
+      },
+      tsfp: {
+        label: "مشروع TSFP (التغذية التكميلية)",
+        title: "تفاصيل مشروع التغذية التكميلية المستهدفة (TSFP)",
+        sub: "تنفيذ: منظمة شروق للتميز | الشريك والتنسيق: منظمة بناء (BFD) | الممول: WFP | التقرير الفني الربعي (يوليو–سبتمبر 2026)",
+        summary:
+          "يهدف مشروع التغذية التكميلية المستهدفة (TSFP) منذ 15 أبريل 2026 في ولاية نهر النيل إلى الحد من سوء التغذية الحاد المتوسط بين الأطفال (6–59 شهراً) والنساء الحوامل والمرضعات عبر عيادات مجتمعية، الفحص الدوري (MUAC)، استشارات تغذية الرضع والأطفال (YCF)، وعروض الطهي والبستنة المنزلية.",
+        kpis: [
+          { n: "35.0%", l: "نسبة إنجاز الفحص", s: "6,359 منفذ تراكمي من 18,180 طفلاً (6–59 شهراً)" },
+          { n: "11,821", l: "المتبقي من المستهدف", s: "مسار تراكمي: 5% أبريل ← 35.0% سبتمبر" },
+          { n: "90", l: "متطوعاً مخططاً", s: "زيادة من 42 إلى 90 متطوعاً في التوسع" },
+          { n: "7", l: "محليات رئيسية", s: "اعتباراً من 1 أكتوبر (بربر، البحيرة، عطبرة، الدامر، أبوحمد، شندي، المتمة)" }
+        ],
+        box1Title: "النطاق الجغرافي والتنسيق والإشراف",
+        box1Items: [
+          "الجهة المنفذة: منظمة شروق للتميز | الشريك والتنسيق: منظمة بناء (BFD) | التمويل: برنامج الأغذية العالمي (WFP) | بداية المشروع: 15 أبريل 2026.",
+          "المحليات: زيادة عدد المحليات اعتباراً من 1 أكتوبر إلى 7 محليات رئيسية مع توسع في بربر والبحيرة وعطبرة وإدراج مراكز صحية محدثة.",
+          "متابعة وإشراف ميداني في المتمة وشندي والدامر (بما في ذلك مرافق مثل مستشفى العالياب الريفي ومستشفى سيدون الريفي)."
+        ],
+        box2Title: "التحديات الميدانية والتوصيات والخطوات التالية",
+        box2Items: [
+          "التحديات: صعوبات التنقل بعربات صغيرة في القرى البعيدة (مثل بعض قرى شندي والمتمة والبحيرة) وزيادة تكاليف استئجار سيارات الإشراف.",
+          "التوصيات: توفير وسائل حركة وزيادة ميزانيات الرحلات للمناطق النائية، زيادة حصة المغذيات التكميلية، وزيادة حوافز المتطوعين الشهرية.",
+          "الخطوات التالية: زيادة المتطوعين من 42 إلى 90، تكثيف الفحص الدوري (MUAC) وجلسات YCF وعروض الطهي والبستنة المنزلية والزيارات الإشرافية."
+        ],
+        headers: ["#", "البند / المؤشر", "البيانات المستخرجة من التقرير", "الملاحظات / الحالة"],
+        rows: [
+          ["1", "فحص الأطفال (6–59 شهراً)", "المستهدف: 18,180 | المنفذ التراكمي: 6,359 | المتبقي: 11,821", "نسبة الإنجاز 35.0% حتى سبتمبر 2026"],
+          ["2", "المسار الشهري التراكمي للإنجاز", "أبريل 5% · مايو 9% · يونيو 14% · يوليو 19% · أغسطس 26.3% · سبتمبر 35.0%", "التحقق عبر الصور الميدانية وتقارير المتطوعين"],
+          ["3", "التوسع الجغرافي والمتطوعون", "توسع إلى 7 محليات (1 أكتوبر) وزيادة المتطوعين من 42 إلى 90 متطوعاً", "يشمل بربر، البحيرة، عطبرة، الدامر، أبوحمد، شندي، المتمة"],
+          ["4", "الأنشطة المجتمعية والتغذوية", "الفحص الدوري (MUAC)، استشارات YCF، وعروض الطهي والبستنة المنزلية", "مع زيارات إشرافية ومتابعة مستمرة"]
+        ]
+      }
+    };
+
+    function ensureBottomBox() {
+      var box = document.getElementById("shorouqBottomProjectDetailsBox");
+      if (box) return box;
+
+      box = document.createElement("section");
+      box.id = "shorouqBottomProjectDetailsBox";
+
+      var footer = document.querySelector("footer") || document.body.lastElementChild;
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(box, footer);
+      } else {
+        document.body.appendChild(box);
+      }
+      return box;
+    }
+
+    function renderBottomProject(projectKey, shouldScroll) {
+      var key = bottomProjects[projectKey] ? projectKey : "shir";
+      var proj = bottomProjects[key];
+      var box = ensureBottomBox();
+
+      var kpisHtml = proj.kpis
+        .map(function (k) {
+          return (
+            '<div class="sh-bp-kpi">' +
+              '<div class="sh-bp-kpi-n">' + k.n + "</div>" +
+              '<div class="sh-bp-kpi-l">' + k.l + "</div>" +
+              '<div class="sh-bp-kpi-s">' + k.s + "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      var b1 = proj.box1Items.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      var b2 = proj.box2Items.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+
+      var th = proj.headers.map(function (h) { return "<th>" + h + "</th>"; }).join("");
+      var tr = proj.rows
+        .map(function (r) {
+          return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+        })
+        .join("");
+
+      box.innerHTML =
+        '<div class="sh-bp-card">' +
+          '<div class="sh-bp-head">' +
+            "<div>" +
+              '<h3 class="sh-bp-title">' + proj.title + "</h3>" +
+              '<p class="sh-bp-sub">' + proj.sub + "</p>" +
+            "</div>" +
+            '<div class="sh-bp-switch">' +
+              '<button type="button" class="sh-bp-pill-btn ' + (key === "shir" ? "is-selected" : "") + '" data-show-bp="shir">مشروع شير (SHIR)</button>' +
+              '<button type="button" class="sh-bp-pill-btn ' + (key === "tsfp" ? "is-selected" : "") + '" data-show-bp="tsfp">مشروع TSFP</button>' +
+            "</div>" +
+          "</div>" +
+          '<p style="margin:0 0 14px 0;font-size:14px;line-height:1.75;">' + proj.summary + "</p>" +
+          '<div class="sh-bp-kpis">' + kpisHtml + "</div>" +
+          '<div class="sh-bp-grid2">' +
+            '<div class="sh-bp-box"><h5>' + proj.box1Title + "</h5><ul>" + b1 + "</ul></div>" +
+            '<div class="sh-bp-box"><h5>' + proj.box2Title + "</h5><ul>" + b2 + "</ul></div>" +
+          "</div>" +
+          '<div class="sh-bp-tbl-wrap">' +
+            '<table class="sh-bp-tbl"><thead><tr>' + th + "</tr></thead><tbody>" + tr + "</tbody></table>" +
+          "</div>" +
+        "</div>";
+
+      hideFutureActivityControls();
+
+      box.querySelectorAll("[data-show-bp]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          renderBottomProject(btn.getAttribute("data-show-bp"), false);
+        });
+      });
+
+      if (shouldScroll) {
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function bindProjectClickTriggers() {
+      if (!document.body || document.body.dataset.shBpBound === "1") return;
+      document.body.dataset.shBpBound = "1";
+
+      document.addEventListener(
+        "click",
+        function (ev) {
+          var target = ev.target ? ev.target.closest("a, button, li, [role='button'], [class*='item'], [class*='card'], div") : null;
+          if (!target || target.closest("#shorouqBottomProjectDetailsBox")) return;
+
+          var rawText = (target.innerText || target.textContent || "").trim();
+          if (!rawText || rawText.length > 180) return;
+
+          if (/مشروع\s*شير|شير\s*\(SHIR|SHARE\)/i.test(rawText)) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            renderBottomProject("shir", true);
+          } else if (/TSFP|التغذية\s*التكميلية/i.test(rawText) && /مشروع|برنامج|تقرير/i.test(rawText)) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            renderBottomProject("tsfp", true);
+          }
+        },
+        true
+      );
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      ensureBottomBox();
+      renderBottomProject("shir", false);
+      bindProjectClickTriggers();
+      hideFutureActivityControls();
+    });
+
+    setTimeout(hideFutureActivityControls, 500);
+    setTimeout(hideFutureActivityControls, 1400);
+  })();
+</script>
