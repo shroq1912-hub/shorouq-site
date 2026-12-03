@@ -1470,3 +1470,313 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
   if (lock) lock.remove();
 }
 </script>
+<style id="shorouq-hero-slider-style">
+  .sh-hero-slider {
+    position: relative;
+    width: 100%;
+    height: clamp(380px, 58vh, 560px);
+    overflow: hidden;
+    background-color: #0b2545;
+    direction: rtl;
+  }
+
+  .sh-slides-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sh-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
+  }
+
+  .sh-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .sh-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .sh-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      90deg,
+      rgba(11, 37, 69, 0.25) 0%,
+      rgba(11, 37, 69, 0.58) 50%,
+      rgba(11, 37, 69, 0.86) 100%
+    );
+    display: flex;
+    align-items: center;
+  }
+
+  .sh-hero-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 56px;
+    color: #ffffff;
+  }
+
+  .sh-hero-badge {
+    display: inline-block;
+    background-color: #0077b6;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .sh-hero-title-ar {
+    font-size: clamp(26px, 3.8vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 6px 0;
+  }
+
+  .sh-hero-title-en {
+    direction: ltr;
+    text-align: right;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 600;
+    color: #e2e8f0;
+    margin: 0 0 14px 0;
+  }
+
+  .sh-hero-desc {
+    font-size: clamp(14px, 1.6vw, 17px);
+    line-height: 1.65;
+    max-width: 660px;
+    margin: 0 0 20px 0;
+    color: #f8fafc;
+  }
+
+  .sh-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sh-btn-primary {
+    background-color: #ffffff;
+    color: #0b2545;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .sh-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background-color: rgba(11, 37, 69, 0.65);
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+  }
+
+  .sh-nav-btn:hover {
+    background-color: #0077b6;
+  }
+
+  .sh-nav-prev {
+    right: 14px;
+  }
+
+  .sh-nav-next {
+    left: 14px;
+  }
+
+  .sh-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+  }
+
+  .sh-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.45);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .sh-dot.is-active {
+    background-color: #ffffff;
+    transform: scale(1.25);
+  }
+
+  @media (max-width: 768px) {
+    .sh-hero-slider {
+      height: 360px;
+    }
+    .sh-hero-content {
+      padding: 20px 46px;
+    }
+    .sh-nav-btn {
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script id="shorouq-hero-slider-script">
+  document.addEventListener("DOMContentLoaded", function () {
+    if (document.getElementById("shorouqHeroSlider")) return;
+
+    var slidesData = [
+      {
+        src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-2.jpg.jfif",
+        alt: "أنشطة منظمة شروق للتميز الميدانية"
+      },
+      {
+        src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-3.jpg.jfif",
+        alt: "برامج الإغاثة والتغذية المجتمعية"
+      },
+      {
+        src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-4.jpg.jfif",
+        alt: "الفرق الميدانية وخدمة المجتمع"
+      },
+      {
+        src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-5.jpg.jfif",
+        alt: "التدخلات الإنسانية والتنموية"
+      }
+    ];
+
+    var slider = document.createElement("section");
+    slider.id = "shorouqHeroSlider";
+    slider.className = "sh-hero-slider";
+    slider.setAttribute("aria-label", "صور الواجهة الرئيسية لمنظمة شروق للتميز");
+
+    var trackHtml = '<div class="sh-slides-track">';
+    var dotsHtml = '<div class="sh-dots" role="tablist">';
+
+    slidesData.forEach(function (item, idx) {
+      var activeClass = idx === 0 ? " is-active" : "";
+      trackHtml +=
+        '<div class="sh-slide' + activeClass + '">' +
+          '<img src="' + item.src + '" alt="' + item.alt + '">' +
+        "</div>";
+      dotsHtml +=
+        '<button type="button" class="sh-dot' + activeClass + '" data-index="' + idx + '" aria-label="الشريحة ' + (idx + 1) + '"></button>';
+    });
+
+    trackHtml += "</div>";
+    dotsHtml += "</div>";
+
+    slider.innerHTML =
+      trackHtml +
+      '<div class="sh-hero-overlay">' +
+        '<div class="sh-hero-content">' +
+          '<span class="sh-hero-badge">العمل الإنساني والتنمية المجتمعية</span>' +
+          '<h1 class="sh-hero-title-ar">منظمة شروق للتميز</h1>' +
+          '<p class="sh-hero-title-en">Shorouq Organization for Excellence</p>' +
+          '<p class="sh-hero-desc">دعم المجتمعات المحلية وتعزيز الصحة والتغذية والخدمات الإنسانية عبر برامج ميدانية مستدامة.</p>' +
+          '<div class="sh-hero-actions">' +
+            '<a href="#projects" class="sh-btn-primary">استعراض الأنشطة والمشاريع</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="sh-nav-btn sh-nav-prev" aria-label="الصورة السابقة">&#8250;</button>' +
+      '<button type="button" class="sh-nav-btn sh-nav-next" aria-label="الصورة التالية">&#8249;</button>' +
+      dotsHtml;
+
+    var target = document.querySelector("main") || document.body.firstElementChild;
+    if (target && target.parentNode) {
+      target.parentNode.insertBefore(slider, target);
+    } else {
+      document.body.prepend(slider);
+    }
+
+    var slideEls = slider.querySelectorAll(".sh-slide");
+    var dotEls = slider.querySelectorAll(".sh-dot");
+    var prevBtn = slider.querySelector(".sh-nav-prev");
+    var nextBtn = slider.querySelector(".sh-nav-next");
+    var currentIndex = 0;
+    var intervalMs = 5000; // تبديل كل 5 ثوانٍ
+    var timer = null;
+
+    function goToSlide(index) {
+      currentIndex = (index + slideEls.length) % slideEls.length;
+      slideEls.forEach(function (el, i) {
+        el.classList.toggle("is-active", i === currentIndex);
+      });
+      dotEls.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === currentIndex);
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      timer = setInterval(function () {
+        goToSlide(currentIndex + 1);
+      }, intervalMs);
+    }
+
+    function stopAutoPlay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    nextBtn.addEventListener("click", function () {
+      goToSlide(currentIndex + 1);
+      startAutoPlay();
+    });
+
+    prevBtn.addEventListener("click", function () {
+      goToSlide(currentIndex - 1);
+      startAutoPlay();
+    });
+
+    dotEls.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var idx = parseInt(dot.getAttribute("data-index"), 10);
+        if (!isNaN(idx)) {
+          goToSlide(idx);
+          startAutoPlay();
+        }
+      });
+    });
+
+    slider.addEventListener("mouseenter", stopAutoPlay);
+    slider.addEventListener("mouseleave", startAutoPlay);
+
+    startAutoPlay();
+  });
+</script>
