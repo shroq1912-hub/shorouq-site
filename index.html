@@ -4131,3 +4131,756 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     });
   })();
 </script>
+<style id="shorouq-projects-dropdown-and-future-style">
+  /* إزالة أي أزرار عشوائية سابقة */
+  [data-sh-shir-btn="1"] {
+    display: none !important;
+  }
+
+  .sh-nav-dropdown-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .sh-nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 280px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #005a9c;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(11, 45, 91, 0.18);
+    padding: 8px;
+    z-index: 9998;
+    text-align: right;
+    direction: rtl;
+  }
+
+  .sh-nav-dropdown-wrap.is-open .sh-nav-dropdown-menu {
+    display: block;
+  }
+
+  .sh-dd-item {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 12px;
+    text-align: right;
+    cursor: pointer;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .sh-dd-item:hover {
+    background: #e6f6fd;
+    color: #005a9c;
+  }
+
+  .sh-dd-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .sh-dd-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 6px 0;
+  }
+
+  .sh-dd-action-btn {
+    display: block;
+    width: 100%;
+    background: #005a9c;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .sh-dd-action-btn:hover {
+    background: #0b2d5b;
+  }
+
+  /* شريط منسدل داخل قسم البرامج والمشاريع أيضاً */
+  .sh-section-dropdown-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-right: 4px solid #005a9c;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 14px 0 18px 0;
+    direction: rtl;
+  }
+
+  .sh-section-select {
+    min-width: 260px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .sh-btn-sm {
+    background: #005a9c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sh-btn-sm.secondary {
+    background: #0b2d5b;
+  }
+
+  /* نافذة تفاصيل المشروع وإضافة الأنشطة المستقبلية */
+  .sh-pm-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(11, 45, 91, 0.65);
+    padding: 20px 14px;
+    overflow-y: auto;
+    direction: rtl;
+  }
+
+  .sh-pm-backdrop.is-open {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .sh-pm-card {
+    width: 100%;
+    max-width: 980px;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 14px;
+    border-top: 5px solid #005a9c;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    padding: 22px 24px;
+    margin: auto;
+  }
+
+  .sh-pm-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .sh-pm-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-pm-sub {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .sh-pm-close {
+    background: #0b2d5b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sh-pm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sh-pm-tab {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sh-pm-tab.is-active {
+    background: #005a9c;
+    color: #ffffff;
+    border-color: #005a9c;
+  }
+
+  .sh-pm-pane {
+    display: none;
+  }
+
+  .sh-pm-pane.is-active {
+    display: block;
+  }
+
+  .sh-pm-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sh-pm-kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 13px;
+    text-align: center;
+  }
+
+  .sh-pm-kpi-n {
+    font-size: 20px;
+    font-weight: 800;
+    color: #005a9c;
+  }
+
+  .sh-pm-kpi-l {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .sh-pm-kpi-s {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .sh-pm-grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .sh-pm-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+  }
+
+  .sh-pm-box h5 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-pm-box ul {
+    margin: 0;
+    padding-right: 18px;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .sh-pm-tbl-wrap {
+    overflow-x: auto;
+  }
+
+  .sh-pm-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  .sh-pm-tbl th,
+  .sh-pm-tbl td {
+    border: 1px solid #e2e8f0;
+    padding: 8px 10px;
+    text-align: right;
+  }
+
+  .sh-pm-tbl th {
+    background: #0b2d5b;
+    color: #ffffff;
+  }
+
+  .sh-pm-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .sh-pm-form input,
+  .sh-pm-form select {
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 7px;
+    font-size: 13px;
+    background: #ffffff;
+    color: #0f172a;
+  }
+</style>
+
+<script id="shorouq-projects-dropdown-and-future-script">
+  (function () {
+    var STORAGE_KEY = "shorouq_future_activities_v1";
+
+    var defaultProjects = [
+      {
+        id: "shir",
+        name: "مشروع شير (SHIR / SHARE)",
+        sub: "محلية المتمة • إنجاز 100% (أكتوبر 2026)",
+        summary:
+          "دعم تغيير السلوك الاجتماعي (SBC) وتعزيز خدمات الصحة والتغذية والتحصين والصحة الإنجابية على مستوى المجتمع في محلية المتمة بولاية نهر النيل، بالشراكة مع إذاعة شندي لبث الرسائل التوعوية.",
+        kpis: [
+          { n: "100%", l: "نسبة الإنجاز", s: "9 / 9 أنشطة مكتملة" },
+          { n: "60", l: "كوادر SBC مدرَّبة", s: "20 تغذية · 20 تحصين · 10 قابلات · 10 SBC" },
+          { n: "2", l: "زيارات إشرافية", s: "وصرف حوافز (4 أشهر + 3 أشهر)" },
+          { n: "1", l: "إذاعة شندي", s: "تدريب وبث رسائل SBC" }
+        ],
+        geoTitle: "النطاق الجغرافي للمشروع",
+        geoList: [
+          "منطقة التنفيذ: محلية المتمة – ولاية نهر النيل.",
+          "القناة الإعلامية: إذاعة شندي لبث رسائل تغيير السلوك الاجتماعي (SBC) للمجتمع.",
+          "الجهة المنفِّذة: منظمة شروق للتميز (تقرير مقدَّم إلى المانح — أكتوبر 2026)."
+        ],
+        analysisTitle: "التحليل الميداني ومنهجية التنفيذ",
+        analysisList: [
+          "1. صياغة الرسائل (نشاط 1): اجتماع صياغة رسائل SBC لتوحيد المحتوى قبل التدريب والبث.",
+          "2. بناء القدرات (4 أنشطة): تدريب 60 كادراً مجتمعياً وفنياً وتدريب فريق إذاعة شندي.",
+          "3. المتابعة والدعم (4 أنشطة): زيارتان إشرافيتان وصرف حوافز الكوادر لضمان الاستمرارية."
+        ],
+        rows: [
+          ["1", "اجتماع صياغة رسائل SBC", "اجتماع", "1", "1", "100%", "منجز"],
+          ["2", "تدريب فريق إذاعة شندي على رسائل SBC", "تدريب", "1", "1", "100%", "منجز"],
+          ["3", "تدريب كوادر التغذية في معالجة سوء التغذية الحاد المتوسط", "كادر", "20", "20", "100%", "منجز"],
+          ["4", "تدريب كوادر التحصين في التحصين الموسع", "كادر", "20", "20", "100%", "منجز"],
+          ["5", "تدريب القابلات في الصحة الإنجابية", "كادر", "10", "10", "100%", "منجز"],
+          ["6", "الزيارة الإشرافية الأولى", "زيارة", "1", "1", "100%", "منجز"],
+          ["7", "صرف حوافز 4 أشهر", "شهر", "4", "4", "100%", "منجز"],
+          ["8", "الزيارة الإشرافية الثانية", "زيارة", "1", "1", "100%", "منجز"],
+          ["9", "صرف حوافز 3 أشهر", "شهر", "3", "3", "100%", "منجز"]
+        ],
+        futureDefault: [
+          { title: "تدريبات تنشيطية للكوادر", unit: "تدريب", target: "60", done: "0", status: "مستقبلي" },
+          { title: "قياس أثر الرسائل الإذاعية على المجتمع", unit: "تقييم", target: "1", done: "0", status: "مستقبلي" },
+          { title: "توسيع التغطية لقرى إضافية", unit: "قرية", target: "10", done: "0", status: "مستقبلي" },
+          { title: "توثيق الدروس المستفادة ومشاركتها مع المانح", unit: "تقرير", target: "1", done: "0", status: "مستقبلي" }
+        ]
+      },
+      {
+        id: "tsfp",
+        name: "برنامج التغذية التكميلية (TSFP) والتدخل المتكامل",
+        sub: "بربر، البحيرة، عطبرة، المتمة • فرق متطوعين",
+        summary:
+          "توسع ميداني لخدمات التغذية العلاجية والتكميلية عبر مراكز وفرق متطوعين إلى جانب التدخل التغذوي المتكامل.",
+        kpis: [
+          { n: "90", l: "متطوعاً", s: "في التوسع التغذوي والميداني" },
+          { n: "4", l: "محليات رئيسية", s: "بربر، البحيرة، عطبرة، المتمة" },
+          { n: "TSFP", l: "تغذية تكميلية", s: "ومتابعة الحالات" }
+        ],
+        geoTitle: "النطاق الجغرافي للبرنامج",
+        geoList: [
+          "المحليات والمراكز المستهدفة: بربر، البحيرة، عطبرة، والمتمة في ولاية نهر النيل."
+        ],
+        analysisTitle: "التحليل الميداني",
+        analysisList: [
+          "توسيع تغطية الفحص والتغذية التكميلية والمتابعة الميدانية للفرق التطوعية."
+        ],
+        rows: [
+          ["1", "تشغيل وتوسيع مراكز التغذية التكميلية TSFP", "مركز", "مراكز فعالة", "مستمر", "نشط", "نشط"]
+        ],
+        futureDefault: [
+          { title: "تحديث تقارير التوسع والدفعات الميدانية", unit: "تقرير", target: "1", done: "0", status: "مستقبلي" }
+        ]
+      },
+      {
+        id: "phc",
+        name: "متابعة العيادات الصحية الأولية والمستشفيات المرجعية",
+        sub: "المتمة، الدامر، العالياب، الزيداب",
+        summary:
+          "متابعة وتأهيل مراكز الرعاية الصحية الأولية وتنسيق الإحالة والتكامل مع المستشفيات المرجعية.",
+        kpis: [
+          { n: "25", l: "عيادة أولية", s: "متابعة وتقييم في محلية المتمة" },
+          { n: "3+", l: "مستشفيات مرجعية", s: "الدامر، العالياب، الزيداب" }
+        ],
+        geoTitle: "النطاق الجغرافي",
+        geoList: [
+          "محلية المتمة ومستشفيات الدامر والعالياب والزيداب."
+        ],
+        analysisTitle: "التحليل الميداني",
+        analysisList: [
+          "تعزيز مسارات الإحالة والتنسيق الصحي لضمان استمرارية الرعاية."
+        ],
+        rows: [
+          ["1", "متابعة وتقييم مراكز الرعاية الصحية الأولية", "عيادة", "25", "25", "100%", "نشط"]
+        ],
+        futureDefault: []
+      },
+      {
+        id: "agro-wash",
+        name: "الزراعة المنزلية والمياه والصرف الصحي (WASH)",
+        sub: "محلية الدامر والمجتمعات المستهدفة",
+        summary:
+          "تعزيز الزراعة المنزلية للأمن الغذائي الأسري وبرامج المياه والصرف الصحي والنظافة (WASH) والتنمية المجتمعية.",
+        kpis: [
+          { n: "الدامر", l: "الزراعة المنزلية", s: "دعم التنوع الغذائي الأسري" },
+          { n: "WASH", l: "المياه والنظافة", s: "توعية ومبادرات مجتمعية" }
+        ],
+        geoTitle: "النطاق الجغرافي",
+        geoList: [
+          "محلية الدامر والمواقع المستهدفة في ولاية نهر النيل."
+        ],
+        analysisTitle: "التحليل الميداني",
+        analysisList: [
+          "ربط التدخلات المنزلية والصحية والبيئية لدعم صمود الأسر."
+        ],
+        rows: [
+          ["1", "مبادرات الزراعة المنزلية وبرامج WASH", "برنامج", "متعدد", "مستمر", "نشط", "نشط"]
+        ],
+        futureDefault: []
+      }
+    ];
+
+    function loadSavedFutureMap() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveFutureMap(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getProjectFutureActivities(proj) {
+      var saved = loadSavedFutureMap();
+      var base = Array.isArray(proj.futureDefault) ? proj.futureDefault.slice() : [];
+      var extra = Array.isArray(saved[proj.id]) ? saved[proj.id] : [];
+      return base.concat(extra);
+    }
+
+    function ensureModal() {
+      var existing = document.getElementById("shProjModalBackdrop");
+      if (existing) return existing;
+
+      var backdrop = document.createElement("div");
+      backdrop.id = "shProjModalBackdrop";
+      backdrop.className = "sh-pm-backdrop";
+      backdrop.innerHTML = '<div class="sh-pm-card" id="shProjModalCard"></div>';
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("is-open");
+        }
+      });
+      return backdrop;
+    }
+
+    function openProject(projectId, initialTab) {
+      var proj = defaultProjects.find(function (p) { return p.id === projectId; }) || defaultProjects[0];
+      var backdrop = ensureModal();
+      var card = document.getElementById("shProjModalCard");
+      if (!card || !proj) return;
+
+      var activeTab = initialTab || "overview";
+      var futureList = getProjectFutureActivities(proj);
+
+      var kpisHtml = proj.kpis
+        .map(function (k) {
+          return (
+            '<div class="sh-pm-kpi">' +
+              '<div class="sh-pm-kpi-n">' + k.n + "</div>" +
+              '<div class="sh-pm-kpi-l">' + k.l + "</div>" +
+              '<div class="sh-pm-kpi-s">' + k.s + "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      var geoHtml = proj.geoList.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      var anaHtml = proj.analysisList.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+
+      var rowsHtml = proj.rows
+        .map(function (r) {
+          return (
+            "<tr>" +
+              "<td>" + r[0] + "</td>" +
+              "<td>" + r[1] + "</td>" +
+              "<td>" + r[2] + "</td>" +
+              "<td>" + r[3] + "</td>" +
+              "<td>" + r[4] + "</td>" +
+              "<td>" + r[5] + "</td>" +
+              "<td>" + r[6] + "</td>" +
+            "</tr>"
+          );
+        })
+        .join("");
+
+      var futureRowsHtml = futureList.length
+        ? futureList
+            .map(function (fa, idx) {
+              return (
+                "<tr>" +
+                  "<td>" + (idx + 1) + "</td>" +
+                  "<td>" + fa.title + "</td>" +
+                  "<td>" + fa.unit + "</td>" +
+                  "<td>" + fa.target + "</td>" +
+                  "<td>" + fa.done + "</td>" +
+                  "<td>" + fa.status + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("")
+        : '<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد أنشطة مستقبلية مضافة بعد — يمكنك إضافتها من النموذج أعلاه.</td></tr>';
+
+      card.innerHTML =
+        '<div class="sh-pm-head">' +
+          "<div>" +
+            '<h3 class="sh-pm-title">' + proj.name + "</h3>" +
+            '<p class="sh-pm-sub">' + proj.sub + "</p>" +
+          "</div>" +
+          '<button type="button" class="sh-pm-close" id="shPmCloseBtn">إغلاق</button>' +
+        "</div>" +
+        '<div class="sh-pm-tabs">' +
+          '<button type="button" class="sh-pm-tab ' + (activeTab === "overview" ? "is-active" : "") + '" data-tab="overview">المؤشرات والنبذة</button>' +
+          '<button type="button" class="sh-pm-tab ' + (activeTab === "geo" ? "is-active" : "") + '" data-tab="geo">النطاق الجغرافي والتحليل الميداني</button>' +
+          '<button type="button" class="sh-pm-tab ' + (activeTab === "report" ? "is-active" : "") + '" data-tab="report">التقرير الكامل</button>' +
+          '<button type="button" class="sh-pm-tab ' + (activeTab === "future" ? "is-active" : "") + '" data-tab="future">الأنشطة المستقبلية (' + futureList.length + ")</button>" +
+        "</div>" +
+        '<div class="sh-pm-pane ' + (activeTab === "overview" ? "is-active" : "") + '" data-pane="overview">' +
+          '<p style="margin:0 0 14px 0;font-size:14px;line-height:1.75;">' + proj.summary + "</p>" +
+          '<div class="sh-pm-kpis">' + kpisHtml + "</div>" +
+        "</div>" +
+        '<div class="sh-pm-pane ' + (activeTab === "geo" ? "is-active" : "") + '" data-pane="geo">' +
+          '<div class="sh-pm-grid2">' +
+            '<div class="sh-pm-box"><h5>' + proj.geoTitle + "</h5><ul>" + geoHtml + "</ul></div>" +
+            '<div class="sh-pm-box"><h5>' + proj.analysisTitle + "</h5><ul>" + anaHtml + "</ul></div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="sh-pm-pane ' + (activeTab === "report" ? "is-active" : "") + '" data-pane="report">' +
+          '<div class="sh-pm-tbl-wrap">' +
+            '<table class="sh-pm-tbl">' +
+              "<thead><tr><th>#</th><th>النشاط / المؤشر</th><th>الوحدة</th><th>المستهدف</th><th>المنجز</th><th>النسبة</th><th>الحالة</th></tr></thead>" +
+              "<tbody>" + rowsHtml + "</tbody>" +
+            "</table>" +
+          "</div>" +
+        "</div>" +
+        '<div class="sh-pm-pane ' + (activeTab === "future" ? "is-active" : "") + '" data-pane="future">' +
+          '<form class="sh-pm-form" id="shAddFutureActivityForm">' +
+            '<input type="text" id="shFaTitle" placeholder="اسم النشاط المستقبلي..." required>' +
+            '<input type="text" id="shFaUnit" placeholder="الوحدة (مثال: تدريب / قرية / تقرير)" value="نشاط">' +
+            '<input type="text" id="shFaTarget" placeholder="المستهدف (مثال: 20)" value="1">' +
+            '<select id="shFaStatus">' +
+              '<option value="مستقبلي">مستقبلي</option>' +
+              '<option value="قيد التخطيط">قيد التخطيط</option>' +
+              '<option value="قيد التنفيذ">قيد التنفيذ</option>' +
+            "</select>" +
+            '<button type="submit" class="sh-btn-sm">إضافة النشاط</button>' +
+          "</form>" +
+          '<div class="sh-pm-tbl-wrap">' +
+            '<table class="sh-pm-tbl">' +
+              "<thead><tr><th>#</th><th>النشاط المستقبلي</th><th>الوحدة</th><th>المستهدف</th><th>المنجز</th><th>الحالة</th></tr></thead>" +
+              "<tbody>" + futureRowsHtml + "</tbody>" +
+            "</table>" +
+          "</div>" +
+        "</div>";
+
+      backdrop.classList.add("is-open");
+
+      document.getElementById("shPmCloseBtn").addEventListener("click", function () {
+        backdrop.classList.remove("is-open");
+      });
+
+      card.querySelectorAll(".sh-pm-tab").forEach(function (tBtn) {
+        tBtn.addEventListener("click", function () {
+          var targetTab = tBtn.getAttribute("data-tab");
+          card.querySelectorAll(".sh-pm-tab").forEach(function (b) { b.classList.remove("is-active"); });
+          card.querySelectorAll(".sh-pm-pane").forEach(function (p) { p.classList.remove("is-active"); });
+          tBtn.classList.add("is-active");
+          var pane = card.querySelector('.sh-pm-pane[data-pane="' + targetTab + '"]');
+          if (pane) pane.classList.add("is-active");
+        });
+      });
+
+      var form = document.getElementById("shAddFutureActivityForm");
+      if (form) {
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var titleVal = (document.getElementById("shFaTitle").value || "").trim();
+          if (!titleVal) return;
+
+          var unitVal = (document.getElementById("shFaUnit").value || "نشاط").trim();
+          var targetVal = (document.getElementById("shFaTarget").value || "1").trim();
+          var statusVal = (document.getElementById("shFaStatus").value || "مستقبلي").trim();
+
+          var map = loadSavedFutureMap();
+          if (!Array.isArray(map[proj.id])) map[proj.id] = [];
+          map[proj.id].push({
+            title: titleVal,
+            unit: unitVal,
+            target: targetVal,
+            done: "0",
+            status: statusVal
+          });
+          saveFutureMap(map);
+          openProject(proj.id, "future");
+        });
+      }
+    }
+
+    function setupHeaderAndSectionDropdowns() {
+      // 1. قائمة منسدلة على رابط "البرامج والمشاريع" في الشريط العلوي
+      var navLinks = document.querySelectorAll("header a, nav a, a");
+      navLinks.forEach(function (link) {
+        var txt = (link.textContent || "").trim();
+        if (txt === "البرامج والمشاريع" && !link.closest(".sh-nav-dropdown-wrap") && !link.closest("#shProjModalBackdrop")) {
+          var wrap = document.createElement("span");
+          wrap.className = "sh-nav-dropdown-wrap";
+
+          var menu = document.createElement("div");
+          menu.className = "sh-nav-dropdown-menu";
+
+          defaultProjects.forEach(function (p) {
+            var itemBtn = document.createElement("button");
+            itemBtn.type = "button";
+            itemBtn.className = "sh-dd-item";
+            itemBtn.innerHTML = p.name + '<span class="sh-dd-sub">' + p.sub + "</span>";
+            itemBtn.addEventListener("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              wrap.classList.remove("is-open");
+              openProject(p.id, "overview");
+            });
+            menu.appendChild(itemBtn);
+          });
+
+          var divEl = document.createElement("div");
+          divEl.className = "sh-dd-divider";
+          menu.appendChild(divEl);
+
+          var addFutureBtn = document.createElement("button");
+          addFutureBtn.type = "button";
+          addFutureBtn.className = "sh-dd-action-btn";
+          addFutureBtn.textContent = "+ إضافة نشاط مستقبلي لمشروع";
+          addFutureBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            wrap.classList.remove("is-open");
+            openProject("shir", "future");
+          });
+          menu.appendChild(addFutureBtn);
+
+          link.parentNode.insertBefore(wrap, link);
+          wrap.appendChild(link);
+          wrap.appendChild(menu);
+
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            wrap.classList.toggle("is-open");
+          });
+
+          document.addEventListener("click", function (e) {
+            if (!wrap.contains(e.target)) {
+              wrap.classList.remove("is-open");
+            }
+          });
+        }
+      });
+
+      // 2. قائمة منسدلة منظمة داخل قسم البرامج والمشاريع لاختيار المشروع أو إضافة نشاط مستقبلي
+      if (!document.getElementById("shSectionProjectsDropdownBar")) {
+        var headings = document.querySelectorAll("h1, h2, h3, h4");
+        var targetContainer = null;
+        for (var i = 0; i < headings.length; i++) {
+          if ((headings[i].textContent || "").indexOf("برامج ومشاريع منظمة شروق") !== -1) {
+            targetContainer = headings[i].parentElement;
+            break;
+          }
+        }
+
+        if (targetContainer) {
+          var bar = document.createElement("div");
+          bar.id = "shSectionProjectsDropdownBar";
+          bar.className = "sh-section-dropdown-bar";
+
+          var optionsHtml = defaultProjects
+            .map(function (p) {
+              return '<option value="' + p.id + '">' + p.name + "</option>";
+            })
+            .join("");
+
+          bar.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">' +
+              '<label for="shProjectSelectDropdown" style="font-weight:800;font-size:13.5px;color:#0b2d5b;">اختر مشروعاً أو برنامجاً:</label>' +
+              '<select id="shProjectSelectDropdown" class="sh-section-select">' + optionsHtml + "</select>" +
+              '<button type="button" class="sh-btn-sm" id="shOpenSelectedProjectBtn">فتح التفاصيل والتقرير</button>' +
+            "</div>" +
+            '<button type="button" class="sh-btn-sm secondary" id="shOpenFutureForSelectedBtn">+ إضافة نشاط مستقبلي</button>';
+
+          targetContainer.insertBefore(bar, targetContainer.children[1] || null);
+
+          document.getElementById("shOpenSelectedProjectBtn").addEventListener("click", function () {
+            var sel = document.getElementById("shProjectSelectDropdown").value;
+            openProject(sel, "overview");
+          });
+
+          document.getElementById("shOpenFutureForSelectedBtn").addEventListener("click", function () {
+            var sel = document.getElementById("shProjectSelectDropdown").value;
+            openProject(sel, "future");
+          });
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      ensureModal();
+      setupHeaderAndSectionDropdowns();
+      setTimeout(setupHeaderAndSectionDropdowns, 500);
+      setTimeout(setupHeaderAndSectionDropdowns, 1400);
+    });
+  })();
+</script>
