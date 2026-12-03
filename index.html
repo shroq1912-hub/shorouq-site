@@ -4884,3 +4884,76 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     });
   })();
 </script>
+<style id="shorouq-remove-hero-and-share-buttons-style">
+  /* إخفاء أي عنصر يحتوي على فتح تفاصيل وتقرير مشروع شير أو استعراض الأنشطة والمشاريع */
+  [data-sh-shir-btn],
+  .sh-proj-open-trigger {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+</style>
+
+<script id="shorouq-remove-hero-and-share-buttons-script">
+  (function () {
+    var exactOrPartialTextsToHide = [
+      "استعراض الأنشطة والمشاريع",
+      "فتح تفاصيل وتقرير مشروع شير (SHARE)",
+      "فتح تفاصيل وتقرير مشروع شير"
+    ];
+
+    function removeUnwantedButtons() {
+      if (!document.body) return;
+
+      var candidates = document.querySelectorAll("a, button, span, div");
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (!el || el === document.body || el === document.documentElement) continue;
+        if (el.closest("#shProjModalBackdrop") || el.closest(".sh-nav-dropdown-menu")) continue;
+
+        // نتعامل فقط مع الأزرار أو الروابط أو العناصر النصية المباشرة وليست الحاويات الكبيرة
+        var isInteractiveOrLeaf =
+          el.tagName === "BUTTON" ||
+          el.tagName === "A" ||
+          el.children.length === 0;
+
+        if (!isInteractiveOrLeaf) continue;
+
+        var text = (el.innerText || el.textContent || "").trim();
+        if (!text || text.length > 90) continue;
+
+        for (var k = 0; k < exactOrPartialTextsToHide.length; k++) {
+          if (text.indexOf(exactOrPartialTextsToHide[k]) !== -1) {
+            el.style.setProperty("display", "none", "important");
+            el.style.setProperty("visibility", "hidden", "important");
+            if (el.parentElement && el.parentElement.tagName === "BUTTON") {
+              el.parentElement.style.setProperty("display", "none", "important");
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", removeUnwantedButtons);
+    } else {
+      removeUnwantedButtons();
+    }
+
+    setTimeout(removeUnwantedButtons, 200);
+    setTimeout(removeUnwantedButtons, 700);
+    setTimeout(removeUnwantedButtons, 1500);
+
+    var observer = new MutationObserver(removeUnwantedButtons);
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true });
+    } else {
+      document.addEventListener("DOMContentLoaded", function () {
+        if (document.body) {
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+      });
+    }
+  })();
+</script>
