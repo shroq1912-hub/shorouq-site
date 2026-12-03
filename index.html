@@ -2217,12 +2217,12 @@
           if(pop.classList.contains('open')){setOpen(false);btn.focus();}
         });
       &lt;/script&gt;
-<style id="shorouq-visitor-lock">
-[onclick*="openCmsModal"],[onclick*="openAdmin"],[onclick*="exportSite"],[onclick*="updateStats"],[id*="cms"],[id*="admin"],[id*="dashboard"],[class*="cms-modal"],[class*="admin-panel"]{display:none!important;visibility:hidden!important}
+<style id="shorouq-lock">
+#cmsModal { display: none !important; }
 </style>
 <script>
-if(new URLSearchParams(location.search).get("admin")==="1"){
-  var el=document.getElementById("shorouq-visitor-lock");
-  if(el)el.remove();
+if (new URLSearchParams(window.location.search).get("admin") === "1") {
+  var lock = document.getElementById("shorouq-lock");
+  if (lock) lock.remove();
 }
-</script>
+</script>>
