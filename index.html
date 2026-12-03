@@ -2711,3 +2711,155 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<style id="shorouq-share-project-style">
+  .sh-share-box {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+    direction: rtl;
+  }
+
+  .sh-share-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-right: 5px solid #005a9c;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(11, 45, 91, 0.08);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .sh-share-media img {
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sh-share-content {
+    padding: 22px 24px;
+  }
+
+  .sh-share-badge {
+    display: inline-block;
+    background: #e6f6fd;
+    color: #005a9c;
+    border: 1px solid #93c5fd;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .sh-share-title {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-share-desc {
+    margin: 0 0 14px 0;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #334155;
+  }
+
+  .sh-share-highlights {
+    margin: 0 0 16px 0;
+    padding-right: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #0f172a;
+  }
+
+  .sh-share-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #005a9c;
+  }
+
+  .sh-share-pill {
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 6px;
+  }
+</style>
+
+<script id="shorouq-share-project-script">
+  (function () {
+    // يمكنك تعديل تفاصيل مشروع شير هنا متى شئت
+    var shareProjectData = {
+      badge: "مشروع استراتيجي رئيسي • SHARE / TSFP",
+      title: "مشروع شير (SHARE)",
+      desc: "يُعد مشروع شير من أكبر المشاريع الميدانية التي نفذتها منظمة شروق للتميز، ويركز على دعم التغذية والتدخلات الميدانية وتعزيز العمل المجتمعي عبر فرق متطوعين ومراكز تشغيل ميدانية، وقد صُمم فيه عدد كبير من التقارير والمتابعات الدورية لتوثيق الأداء والأثر.",
+      bullets: [
+        "تنفيذ وتوسع ميداني واسع ضمن أبرز برامج المنظمة",
+        "إعداد وتصميم تقارير دورية وميدانية مفصلة لمتابعة سير العمل والمؤشرات",
+        "تنسيق العمل الميداني والتوثيق المستمر لضمان جودة التنفيذ والشفافية"
+      ],
+      tags: [
+        "من أكبر المشاريع المنفذة",
+        "تقارير ومتابعة ميدانية مكثفة",
+        "تغذية ودعم مجتمعي"
+      ],
+      image: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-2.jpg.jfif"
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (document.getElementById("shorouqShareProjectSection")) return;
+
+      var wrapper = document.createElement("section");
+      wrapper.id = "shorouqShareProjectSection";
+      wrapper.className = "sh-share-box";
+
+      var bulletsHtml = shareProjectData.bullets
+        .map(function (b) {
+          return "<li>" + b + "</li>";
+        })
+        .join("");
+
+      var tagsHtml = shareProjectData.tags
+        .map(function (t) {
+          return '<span class="sh-share-pill">' + t + "</span>";
+        })
+        .join("");
+
+      wrapper.innerHTML =
+        '<article class="sh-share-card">' +
+          '<div class="sh-share-media">' +
+            '<img src="' + shareProjectData.image + '" alt="' + shareProjectData.title + '">' +
+          "</div>" +
+          '<div class="sh-share-content">' +
+            '<span class="sh-share-badge">' + shareProjectData.badge + "</span>" +
+            '<h3 class="sh-share-title">' + shareProjectData.title + "</h3>" +
+            '<p class="sh-share-desc">' + shareProjectData.desc + "</p>" +
+            '<ul class="sh-share-highlights">' + bulletsHtml + "</ul>" +
+            '<div class="sh-share-meta">' + tagsHtml + "</div>" +
+          "</div>" +
+        "</article>";
+
+      // محاولة وضع البطاقة داخل قسم المشاريع إن وُجد، وإلا وضعها قبل التذييل مباشرة
+      var projectsSection =
+        document.querySelector("#projects, #programs, [id*='project'], [id*='program']");
+
+      if (projectsSection) {
+        projectsSection.appendChild(wrapper);
+      } else {
+        var footer = document.querySelector("footer") || document.body.lastElementChild;
+        if (footer && footer.parentNode) {
+          footer.parentNode.insertBefore(wrapper, footer);
+        } else {
+          document.body.appendChild(wrapper);
+        }
+      }
+    });
+  })();
+</script>
