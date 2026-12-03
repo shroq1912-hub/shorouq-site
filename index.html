@@ -2121,3 +2121,124 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<style id="shorouq-light-blue-theme">
+  :root {
+    --bg-main: #f0f7ff !important;
+    --bg-soft: #e6f2fc !important;
+    --bg-card: #f8fbff !important;
+    --surface-light: #e6f2fc !important;
+    --primary-blue: #0284c7 !important;
+    --accent-blue: #38bdf8 !important;
+    --text-main: #0f172a !important;
+    --border-soft: #bfdbfe !important;
+  }
+
+  html,
+  body,
+  main,
+  #root,
+  #app {
+    background-color: #f0f7ff !important;
+    color: #0f172a !important;
+  }
+
+  section,
+  article,
+  aside,
+  .card,
+  [class*="card"],
+  [class*="panel"],
+  [class*="section"] {
+    background-color: #f5faff !important;
+  }
+
+  .bg-white,
+  .bg-gray-50,
+  .bg-slate-50,
+  .bg-neutral-50 {
+    background-color: #f7fbff !important;
+  }
+
+  .bg-gray-100,
+  .bg-slate-100,
+  .bg-neutral-100 {
+    background-color: #e6f2fc !important;
+  }
+
+  /* الحفاظ على وضوح البانر العلوي وشرائح الصور دون تغيير مظهرها */
+  #shorouqHeroSlider,
+  #shorouqHeroSlider .sh-slide,
+  #shorouqHeroSlider .sh-hero-overlay {
+    background-color: transparent !important;
+  }
+</style>
+
+<script id="shorouq-light-blue-enforcer">
+  (function () {
+    function parseRgb(str) {
+      if (!str) return null;
+      var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (!m) return null;
+      return {
+        r: parseInt(m[1], 10),
+        g: parseInt(m[2], 10),
+        b: parseInt(m[3], 10),
+        a: m[4] !== undefined ? parseFloat(m[4]) : 1
+      };
+    }
+
+    function applyLightBlueGeneralTheme() {
+      if (!document.body) return;
+      document.documentElement.style.setProperty("background-color", "#f0f7ff", "important");
+      document.body.style.setProperty("background-color", "#f0f7ff", "important");
+
+      var targets = document.querySelectorAll("main, section, article, aside, div");
+      for (var i = 0; i < targets.length; i++) {
+        var el = targets[i];
+        if (!el || el.closest("#shorouqHeroSlider")) continue;
+        if (el.tagName === "HEADER" || el.tagName === "FOOTER" || el.closest("header") || el.closest("footer")) {
+          continue;
+        }
+
+        var cs = window.getComputedStyle(el);
+        var bg = parseRgb(cs.backgroundColor);
+        if (!bg || bg.a === 0) continue;
+
+        var isNeutralOrGreen =
+          (Math.abs(bg.r - bg.g) < 18 && Math.abs(bg.g - bg.b) < 18) ||
+          (bg.g > bg.r + 15 && bg.g > bg.b + 5);
+
+        if (isNeutralOrGreen && bg.r + bg.g + bg.b > 420) {
+          el.style.setProperty("background-color", "#f4f9ff", "important");
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", applyLightBlueGeneralTheme);
+    } else {
+      applyLightBlueGeneralTheme();
+    }
+
+    setTimeout(applyLightBlueGeneralTheme, 300);
+    setTimeout(applyLightBlueGeneralTheme, 1000);
+
+    var observer = new MutationObserver(applyLightBlueGeneralTheme);
+    function startObserving() {
+      if (document.body) {
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["style", "class"]
+        });
+      }
+    }
+
+    if (document.body) {
+      startObserving();
+    } else {
+      document.addEventListener("DOMContentLoaded", startObserving);
+    }
+  })();
+</script>
