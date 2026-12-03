@@ -2558,3 +2558,156 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<style id="shorouq-hero-blue-and-white-text">
+  /* 1. تحويل الخلفية الكبيرة للقسم الرئيسي إلى أزرق أممي واضح */
+  section,
+  header + div,
+  main > section:first-child,
+  main > div:first-child {
+    --tw-gradient-from: #005a9c !important;
+    --tw-gradient-to: #0b2d5b !important;
+  }
+
+  section[style*="background"],
+  div[style*="background"],
+  section[class*="bg-"],
+  div[class*="bg-"] {
+    background-image: none;
+  }
+
+  /* تحويل أي حاوية كبيرة ذات خلفية خضراء أو نمط شبكي إلى أزرق مؤسسي واضح */
+  .bg-green-950, .bg-green-900, .bg-green-800, .bg-green-700, .bg-green-600, .bg-green-500,
+  .bg-emerald-950, .bg-emerald-900, .bg-emerald-800, .bg-emerald-700, .bg-emerald-600, .bg-emerald-500,
+  .bg-teal-950, .bg-teal-900, .bg-teal-800, .bg-teal-700, .bg-teal-600 {
+    background-color: #005a9c !important;
+    background-image: linear-gradient(135deg, #0b2d5b 0%, #005a9c 60%, #1cabe2 140%) !important;
+  }
+
+  /* 2. الحفاظ على وضوح بطاقة لوحة المؤشرات الفاتحة ونصوصها الداكنة */
+  .bg-white,
+  .bg-white * {
+    color: #0f172a !important;
+  }
+
+  .bg-white .text-2xl,
+  .bg-white .text-3xl,
+  .bg-white .text-4xl,
+  .bg-white [class*="font-bold"] {
+    color: #005a9c !important;
+  }
+</style>
+
+<script id="shorouq-hero-blue-and-white-text-script">
+  (function () {
+    function parseRgb(str) {
+      if (!str) return null;
+      var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (!m) return null;
+      return {
+        r: parseInt(m[1], 10),
+        g: parseInt(m[2], 10),
+        b: parseInt(m[3], 10),
+        a: m[4] !== undefined ? parseFloat(m[4]) : 1
+      };
+    }
+
+    function isGreen(c) {
+      if (!c || c.a < 0.05) return false;
+      return c.g > c.r + 12 && c.g > c.b + 5;
+    }
+
+    function isDarkColor(c) {
+      if (!c || c.a < 0.25) return false;
+      var lum = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+      return lum < 130;
+    }
+
+    function isInsideLightCard(el) {
+      var cur = el;
+      while (cur && cur !== document.body && cur !== document.documentElement) {
+        var bg = parseRgb(window.getComputedStyle(cur).backgroundColor);
+        if (bg && bg.a > 0.6) {
+          var lum = 0.299 * bg.r + 0.587 * bg.g + 0.114 * bg.b;
+          if (lum > 205) return true;
+          if (lum < 120) return false;
+        }
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
+    function fixHeroAndTitle() {
+      if (!document.body) return;
+
+      // 1. تحويل الخلفية الكبيرة (القسم الرئيسي / الشريط / أي خلفية خضراء أو شبكية) إلى الأزرق الأممي
+      var blocks = document.querySelectorAll("section, header, footer, div, main");
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        if (!el || el.closest("#shorouqHeroSlider")) continue;
+
+        var cs = window.getComputedStyle(el);
+        var bg = parseRgb(cs.backgroundColor);
+        var bgImg = cs.backgroundImage || "";
+
+        var hasGreenBg = isGreen(bg);
+        var hasGreenOrGrid =
+          bgImg !== "none" &&
+          /green|emerald|lime|teal|0,\s*128,\s*0|21,\s*128,\s*61|22,\s*163,\s*74|34,\s*197,\s*94|6,\s*78,\s*59|20,\s*83,\s*45|linear-gradient|radial-gradient/i.test(
+            bgImg
+          );
+
+        if (hasGreenBg || (hasGreenOrGrid && el.offsetHeight >= 220)) {
+          el.style.setProperty("background-color", "#005a9c", "important");
+          el.style.setProperty(
+            "background-image",
+            "linear-gradient(135deg, #0b2d5b 0%, #005a9c 58%, #1cabe2 140%)",
+            "important"
+          );
+        }
+      }
+
+      // 2. إرجاع الخط الرئيسي الكبير وكل النصوص الواقعة على الخلفية الزرقاء للون الأبيض الواضح
+      var texts = document.querySelectorAll("h1, h2, h3, p, span, a, label");
+      for (var j = 0; j < texts.length; j++) {
+        var t = texts[j];
+        if (!t || t.closest("#shorouqHeroSlider")) continue;
+        if (isInsideLightCard(t)) continue;
+
+        var fg = parseRgb(window.getComputedStyle(t).color);
+        if (isDarkColor(fg)) {
+          t.style.setProperty("color", "#ffffff", "important");
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fixHeroAndTitle);
+    } else {
+      fixHeroAndTitle();
+    }
+
+    setTimeout(fixHeroAndTitle, 250);
+    setTimeout(fixHeroAndTitle, 900);
+
+    var observer = new MutationObserver(fixHeroAndTitle);
+    if (document.body) {
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style", "class"]
+      });
+    } else {
+      document.addEventListener("DOMContentLoaded", function () {
+        if (document.body) {
+          observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["style", "class"]
+          });
+        }
+      });
+    }
+  })();
+</script>
