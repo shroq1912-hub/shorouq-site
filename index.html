@@ -5387,3 +5387,74 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     setTimeout(initReportsDropdownAfterPartners, 1300);
   })();
 </script>
+<style id="shorouq-cancel-last-step-style">
+  #shSectionProjectsDropdownBar,
+  #shProjModalBackdrop,
+  #shRepProjectsModalBackdrop,
+  #shReportsDropdownWrap,
+  #shOpenSelectedProjectBtn,
+  #shOpenFutureForSelectedBtn,
+  .sh-section-dropdown-bar,
+  .sh-pm-backdrop,
+  .sh-rep-modal-backdrop,
+  .sh-rep-dd-wrap {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+</style>
+
+<script id="shorouq-cancel-last-step-script">
+  (function () {
+    var phrasesToRemove = [
+      "اختر مشروعاً أو برنامجاً",
+      "فتح التفاصيل والتقرير",
+      "+ إضافة نشاط مستقبلي"
+    ];
+
+    function cleanCancelledElements() {
+      if (!document.body) return;
+
+      var idsToDelete = [
+        "shSectionProjectsDropdownBar",
+        "shProjModalBackdrop",
+        "shRepProjectsModalBackdrop",
+        "shReportsDropdownWrap"
+      ];
+
+      idsToDelete.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      });
+
+      var nodes = document.querySelectorAll("div, section, button, select, label, span");
+      for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        if (!node || node === document.body || node === document.documentElement) continue;
+
+        var txt = (node.innerText || node.textContent || "").trim();
+        if (!txt) continue;
+
+        var matched = phrasesToRemove.some(function (p) {
+          return txt.indexOf(p) !== -1;
+        });
+
+        if (matched && txt.length < 240) {
+          node.style.setProperty("display", "none", "important");
+          node.style.setProperty("visibility", "hidden", "important");
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", cleanCancelledElements);
+    } else {
+      cleanCancelledElements();
+    }
+
+    setTimeout(cleanCancelledElements, 250);
+    setTimeout(cleanCancelledElements, 900);
+  })();
+</script>
