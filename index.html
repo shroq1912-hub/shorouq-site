@@ -1461,3 +1461,12 @@
   </script>
 </body>
 </html>
+<style id="shorouq-lock">
+#cmsModal, [onclick*="openCmsModal"] { display: none !important; }
+</style>
+<script>
+if (new URLSearchParams(window.location.search).get("admin") === "1") {
+  var lock = document.getElementById("shorouq-lock");
+  if (lock) lock.remove();
+}
+</script>
