@@ -5458,3 +5458,193 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     setTimeout(cleanCancelledElements, 900);
   })();
 </script>
+<style id="shorouq-clean-sections-and-lists-style">
+  :root {
+    --sh-navy: #0b2d5b;
+    --sh-blue: #005a9c;
+    --sh-sky: #1cabe2;
+    --sh-ice: #f0f9ff;
+    --sh-surface: #ffffff;
+    --sh-border: #dbeafe;
+    --sh-text: #0f172a;
+    --sh-muted: #475569;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* فصل الأقسام الرئيسية بمسافات واضحة ومظهر منتظم */
+  main > section,
+  section[id],
+  section.sh-structured-section {
+    position: relative;
+    margin-top: 28px;
+    margin-bottom: 28px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* ترويسة موحدة وأنيقة لأي قسم يضم العنوان والقائمة */
+  .sh-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--sh-border);
+  }
+
+  .sh-section-head-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--sh-navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sh-section-head-title::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--sh-sky), var(--sh-blue));
+  }
+
+  .sh-section-head-sub {
+    margin: 4px 0 0 0;
+    font-size: 13.5px;
+    color: var(--sh-muted);
+  }
+
+  /* تنسيق القوائم المنظمة داخل الأقسام */
+  .sh-clean-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .sh-clean-list-item {
+    background: var(--sh-surface);
+    border: 1px solid var(--sh-border);
+    border-right: 4px solid var(--sh-blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(11, 45, 91, 0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .sh-clean-list-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 90, 156, 0.1);
+  }
+
+  .sh-clean-list-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--sh-navy);
+    margin: 0 0 6px 0;
+  }
+
+  .sh-clean-list-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--sh-muted);
+    margin: 0;
+  }
+
+  /* شريط تنقل سريع ومنظم بين الأقسام */
+  .sh-quick-sections-bar {
+    max-width: 1200px;
+    margin: 14px auto;
+    padding: 10px 16px;
+    background: var(--sh-ice);
+    border: 1px solid var(--sh-border);
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    direction: rtl;
+  }
+
+  .sh-quick-sec-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 13px;
+    border-radius: 8px;
+    background: var(--sh-surface);
+    color: var(--sh-navy);
+    border: 1px solid #bfdbfe;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+
+  .sh-quick-sec-link:hover {
+    background: var(--sh-blue);
+    color: #ffffff;
+    border-color: var(--sh-blue);
+  }
+</style>
+
+<script id="shorouq-clean-sections-and-lists-script">
+  (function () {
+    function organizeSectionsAndLists() {
+      if (!document.body || document.getElementById("shQuickSectionsBar")) return;
+
+      var quickNav = document.createElement("nav");
+      quickNav.id = "shQuickSectionsBar";
+      quickNav.className = "sh-quick-sections-bar";
+      quickNav.setAttribute("aria-label", "أقسام الموقع السريعة");
+
+      var sectionsMap = [
+        { label: "عن المنظمة", selector: "#about, [id*='about']" },
+        { label: "البرامج والمشاريع", selector: "#programs, #projects, [id*='program'], [id*='project']" },
+        { label: "التغطية والأثر", selector: "#coverage, [id*='coverage']" },
+        { label: "الشركاء", selector: "#partners, [id*='partner']" }
+      ];
+
+      var addedCount = 0;
+      sectionsMap.forEach(function (item) {
+        var target = document.querySelector(item.selector);
+        if (target) {
+          if (!target.id) {
+            target.id = "sh-sec-" + addedCount;
+          }
+          var a = document.createElement("a");
+          a.className = "sh-quick-sec-link";
+          a.href = "#" + target.id;
+          a.textContent = item.label;
+          quickNav.appendChild(a);
+          addedCount++;
+        }
+      });
+
+      if (addedCount > 0) {
+        var header = document.querySelector("header");
+        if (header && header.parentNode) {
+          header.parentNode.insertBefore(quickNav, header.nextSibling);
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", organizeSectionsAndLists);
+    } else {
+      organizeSectionsAndLists();
+    }
+
+    setTimeout(organizeSectionsAndLists, 400);
+    setTimeout(organizeSectionsAndLists, 1200);
+  })();
+</script>
