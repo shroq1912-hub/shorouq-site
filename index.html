@@ -2217,32 +2217,12 @@
           if(pop.classList.contains('open')){setOpen(false);btn.focus();}
         });
       &lt;/script&gt;
-<style id="visitor-hide-admin">
-[onclick*="openCmsModal"],[id*="cms"],[id*="admin"],[id*="dashboard"],[class*="cms-modal"],[class*="admin-panel"]{display:none!important;visibility:hidden!important}
+<style id="shorouq-visitor-lock">
+[onclick*="openCmsModal"],[onclick*="openAdmin"],[onclick*="exportSite"],[onclick*="updateStats"],[id*="cms"],[id*="admin"],[id*="dashboard"],[class*="cms-modal"],[class*="admin-panel"]{display:none!important;visibility:hidden!important}
 </style>
 <script>
-(function(){
-  if(new URLSearchParams(window.location.search).get("admin")==="1"){
-    var s=document.getElementById("visitor-hide-admin");
-    if(s)s.remove();
-    return;
-  }
-  var words=["تعديل الإعلان","إدارة الموقع","تصدير ونشر","تحديث الأرقام","إضافة مشروع","لوحة تحكم","نظام إدارة المحتوى"];
-  function hideBtns(){
-    document.querySelectorAll("button,a,span,div").forEach(function(el){
-      if(el.children.length>4)return;
-      var txt=(el.innerText||el.textContent||"").replace(/\s+/g," ").trim();
-      var clk=el.getAttribute("onclick")||"";
-      var hit=clk.indexOf("openCmsModal")!==-1||words.some(function(w){return txt.indexOf(w)!==-1;});
-      if(hit){
-        var box=el.closest("button,a")||el;
-        box.style.setProperty("display","none","important");
-        box.style.setProperty("visibility","hidden","important");
-      }
-    });
-  }
-  hideBtns();
-  new MutationObserver(hideBtns).observe(document.documentElement||document.body,{childList:true,subtree:true});
-  setInterval(hideBtns,500);
-})();
+if(new URLSearchParams(location.search).get("admin")==="1"){
+  var el=document.getElementById("shorouq-visitor-lock");
+  if(el)el.remove();
+}
 </script>
