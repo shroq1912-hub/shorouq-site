@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظمة شروق للتميز | العمل الإنساني والتنمية المجتمعية - ولاية نهر النيل</title>
+  <!-- تحميل خطي Cairo و Tajawal للغة العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- تحميل Chart.js للرسوم البيانية التفاعلية -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            display: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            shorouq: {
+              50: '#f0fdf9',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#0f766e', // زمردي داكن أساسي
+              600: '#115e59',
+              700: '#134e4a',
+              800: '#0f3f3c',
+              900: '#042f2e',
+            },
+            sand: {
+              50: '#faf8f5',
+              100: '#f3efe8',
+              200: '#e6dfd3',
+              300: '#d5cab8',
+              600: '#8c6d46',
+              700: '#6e5334',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(15, 118, 110, 0.12)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      scroll-behavior: smooth;
+    }
+    /* خلفية زخرفية مستوحاة من الطبيعة والعمل الإنساني */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    /* شريط تمرير أنيق */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3efe8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0f766e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #115e59;
+    }
+  </style>
+</head>
+<body class="bg-sand-50 text-slate-800 antialiased selection:bg-shorouq-500 selection:text-white">
+
+  <!-- شريط الإعلانات العلوي القابل للتعديل من لوحة التحكم -->
+  <div id="announcementBar" class="bg-shorouq-800 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-shorouq-700">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-slate-900">
+          مستجدات الميدان
+        </span>
+        <span id="announcementText" class="font-medium">
+          توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل بدعم وشراكة إنسانية فاعلة.
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="announcementDate" class="text-shorouq-200 text-xs">تحديث: ديسمبر 2026</span>
+        <button onclick="openCmsModal('announcements')" class="underline text-amber-300 hover:text-amber-200 text-xs font-semibold transition">
+          تعديل الإعلان
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل الرئيسي -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sand-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- شعار المنظمة -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-shorouq-500 to-shorouq-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <!-- أيقونة شروق وامتداد نيلي -->
+            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 15a5 5 0 0110 0v2H7v-2z" fill="currentColor" fill-opacity="0.2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 19c3-1.5 6-1.5 9 0s6 1.5 9 0" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="orgNameDisplay" class="text-lg sm:text-xl font-extrabold text-shorouq-800 tracking-tight">
+                منظمة شروق للتميز
+              </span>
+              <span class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-sand-100 text-sand-700 border border-sand-200">
+                نهر النيل - السودان
+              </span>
+            </div>
+            <p id="orgTaglineDisplay" class="text-xs text-slate-500 hidden sm:block">
+              إغاثة إنسانية • صحة وتغذية • تنمية مجتمعية مستدامة
+            </p>
+          </div>
+        </a>
+
+        <!-- روابط التنقل (سطح المكتب) -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
+          <a href="#about" class="hover:text-shorouq-600 transition py-2">عن المنظمة</a>
+          <a href="#programs" class="hover:text-shorouq-600 transition py-2">البرامج والمشاريع</a>
+          <a href="#coverage" class="hover:text-shorouq-600 transition py-2">التغطية والأثر</a>
+          <a href="#partners" class="hover:text-shorouq-600 transition py-2">الشركاء</a>
+          <a href="#publish-guide" class="hover:text-shorouq-600 transition py-2">النشر المجاني</a>
+        </nav>
+
+        <!-- أزرار التحكم والنشر -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openCmsModal('overview')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-shorouq-500 hover:bg-shorouq-600 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>إدارة الموقع</span>
+          </button>
+
+          <button onclick="openCmsModal('publish')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>تصدير ونشر</span>
+          </button>
+
+          <!-- زر قائمة الجوال -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-sand-200 text-slate-700 hover:bg-sand-100 transition" aria-label="فتح القائمة">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الجوال -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-sand-200 space-y-1 text-sm font-bold">
+        <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-sand-100 text-slate-700">عن المنظمة</a>
+        <a href="#programs" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-sand-100 text-slate-700">البرامج والمشاريع</a>
+        <a href="#coverage" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-sand-100 text-slate-700">التغطية والأثر</a>
+        <a href="#partners" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-sand-100 text-slate-700">الشركاء</a>
+        <a href="#publish-guide" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-sand-100 text-slate-700">النشر المجاني</a>
+        <button onclick="toggleMobileMenu(); openCmsModal('publish');" class="w-full text-right px-3 py-2.5 rounded-xl bg-amber-50 text-amber-800 font-bold">
+          تصدير ملف الموقع ونشره مجاناً
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي (Hero) -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-bl from-shorouq-900 via-shorouq-800 to-shorouq-700 text-white hero-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- النص التعريفي -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-shorouq-100 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>عمل إنساني وتنموي ميداني عبر ولاية نهر النيل</span>
+          </div>
+
+          <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+            منظمة شروق للتميز: نحو مجتمعات صحية ومستدامة في ولاية نهر النيل
+          </h1>
+
+          <p id="heroSubtitle" class="text-base sm:text-lg text-shorouq-100/90 leading-relaxed max-w-2xl">
+            نعمل بروح الشراكة المجتمعية والمهنية الميدانية لتعزيز خدمات التغذية العلاجية والتكميلية، والرعاية الصحية الأولية، والزراعة المنزلية، والمياه والإصحاح البيئي، والإغاثة الإنسانية للمجتمعات الأكثر احتياجاً في محليات ولاية نهر النيل.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#programs" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5">
+              استكشاف برامجنا الميدانية
+            </a>
+            <a href="#coverage" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition">
+              خريطة التغطية والأثر
+            </a>
+            <button onclick="openCmsModal('programs')" class="px-5 py-3.5 rounded-2xl bg-shorouq-600/80 hover:bg-shorouq-600 border border-shorouq-400/30 text-shorouq-50 font-bold text-sm transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              إضافة مشروع أو تحديث
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة المؤشرات الميدانية الفورية -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <div>
+                <p class="text-xs text-shorouq-200 font-semibold">لوحة الأداء الميداني المباشر</p>
+                <h2 class="text-lg font-extrabold text-white">أبرز مؤشرات الاستجابة</h2>
+              </div>
+              <button onclick="openCmsModal('metrics')" class="text-xs px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold transition">
+                تحديث الأرقام
+              </button>
+            </div>
+
+            <div id="heroMetricsGrid" class="grid grid-cols-2 gap-4">
+              <!-- يتم حقن المؤشرات ديناميكياً عبر JS -->
+            </div>
+
+            <div class="bg-shorouq-950/50 rounded-2xl p-4 border border-white/10 flex items-center justify-between text-xs text-shorouq-100">
+              <span>الانتشار: محليات ولاية نهر النيل</span>
+              <span class="font-bold text-amber-300">جاهز للنشر والتحديث</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم نبذة عن المنظمة والرسالة -->
+  <section id="about" class="py-16 lg:py-20 bg-white border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-shorouq-50 text-shorouq-700 text-xs font-extrabold border border-shorouq-200">
+            رؤيتنا ورسالتنا الميدانية
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+            حضور ميداني فاعل يربط الاستجابة الإنسانية بالتنمية المجتمعية المستدامة
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            تضطلع <strong class="text-shorouq-700">منظمة شروق للتميز</strong> بدور حيوي في ولاية نهر النيل عبر فرق عمل ومتطوعين محليين مدربين، وبالتنسيق الوثيق مع الجهات الصحية والمجتمعية والشركاء الإنسانيين لتقديم خدمات نوعية تصل إلى الأسر الأكثر عرضة للمخاطر.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-sand-50 border border-sand-200 hover:border-shorouq-300 transition">
+            <div class="w-11 h-11 rounded-xl bg-shorouq-100 text-shorouq-700 flex items-center justify-center mb-4 font-extrabold">
+              01
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">حشد وتأهيل المتطوعين</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              تعبئة وتدريب كوادر ومتطوعين ميدانيين—بما يصل إلى 90 متطوعاً في توسعات التغذية التكميلية—لضمان الوصول المجتمعي الفعال والمسح والمتابعة المستمرة.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-sand-50 border border-sand-200 hover:border-shorouq-300 transition">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4 font-extrabold">
+              02
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">تكامل الخدمات الصحية والتغذوية</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              الربط بين التغذية، التحصين، والصحة الإنجابية، ومتابعة مراكز الرعاية الصحية الأولية والتنسيق مع المستشفيات المرجعية في الولاية.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-sand-50 border border-sand-200 hover:border-shorouq-300 transition">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4 font-extrabold">
+              03
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">تعزيز سبل كسب العيش والزراعة</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              دعم الأسر عبر برامج الزراعة المنزلية لتحسين التنوع الغذائي والاكتفاء الأسري، لا سيما في محلية الدامر والمناطق المستهدفة.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-sand-50 border border-sand-200 hover:border-shorouq-300 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center mb-4 font-extrabold">
+              04
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">الإصحاح البيئي والإغاثة</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              تنفيذ تدخلات المياه والصرف الصحي والنظافة (WASH) والاستجابة الإغاثية الطارئة لحماية المجتمعات من الأمراض المنقولة بالمياه والأزمات.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم البرامج والمشاريع الأساسية -->
+  <section id="programs" class="py-16 lg:py-24 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-shorouq-100 text-shorouq-800 text-xs font-extrabold mb-2">
+            المحاور والتدخلات الميدانية
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            برامج ومشاريع منظمة شروق للتميز
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+            استعرض قطاعات العمل الرئيسية أو قم بتصفيتها حسب القطاع، كما يمكنك إضافة أو تعديل أي برنامج مباشرة من لوحة التحكم.
+          </p>
+        </div>
+
+        <button onclick="openCmsModal('programs')" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-shorouq-50 text-shorouq-700 border border-shorouq-200 text-sm font-bold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          إدارة / إضافة برنامج
+        </button>
+      </div>
+
+      <!-- فلاتر القطاعات -->
+      <div id="sectorFilters" class="flex flex-wrap gap-2 mb-8">
+        <!-- تُنشأ ديناميكياً -->
+      </div>
+
+      <!-- شبكة بطاقات البرامج -->
+      <div id="programsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- تُنشأ ديناميكياً -->
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التغطية الجغرافية والأثر في ولاية نهر النيل -->
+  <section id="coverage" class="py-16 lg:py-24 bg-white border-y border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-2">
+          النطاق الجغرافي والتحليل الميداني
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          التغطية والأثر عبر محليات ولاية نهر النيل
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          تغطي أنشطة المنظمة ومبادراتها الميدانية محليات رئيسية تشمل: المتمة، الدامر، عطبرة، شندي، أبو حمد، بربر، والبحيرة، مع ربط صحي ومستشفياتي يشمل مستشفى الدامر، مستشفى العالياب، ومستشفى الزيداب.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- جدول / قائمة المحليات التفاعلية -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-base font-extrabold text-slate-800">اختر محلية لعرض تفاصيل الأنشطة:</h3>
+            <span class="text-xs text-slate-500">7 محليات رئيسية</span>
+          </div>
+          <div id="districtsList" class="space-y-2.5">
+            <!-- تُنشأ ديناميكياً -->
+          </div>
+        </div>
+
+        <!-- بطاقة تفاصيل المحلية المختارة + الرسوم البيانية -->
+        <div class="lg:col-span-7 space-y-6">
+          <div id="selectedDistrictCard" class="p-6 rounded-3xl bg-sand-50 border border-sand-200 shadow-card">
+            <!-- تُنشأ ديناميكياً -->
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-sm">
+              <h4 class="text-sm font-extrabold text-slate-800 mb-3">توزيع كثافة التدخلات حسب المحلية</h4>
+              <div class="h-56">
+                <canvas id="districtsChart"></canvas>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-sm">
+              <h4 class="text-sm font-extrabold text-slate-800 mb-3">نسب الأولوية حسب القطاعات الأساسية</h4>
+              <div class="h-56">
+                <canvas id="sectorsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الشراكات والجهات الداعمة والمجتمعية -->
+  <section id="partners" class="py-16 lg:py-20 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-shorouq-100 text-shorouq-800 text-xs font-extrabold mb-2">
+            التنسيق والتكامل المؤسسي
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            الشركاء والمبادرات المجتمعية والصحية
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            نعمل جنباً إلى جنب مع المنظمات الأممية والوطنية والدولية والمؤسسات الصحية والمبادرات المحلية لتعظيم الأثر الإنساني.
+          </p>
+        </div>
+        <button onclick="openCmsModal('partners')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white hover:bg-sand-100 border border-sand-300 text-xs sm:text-sm font-bold text-slate-700 transition">
+          إدارة الشركاء
+        </button>
+      </div>
+
+      <div id="partnersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- تُنشأ ديناميكياً -->
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم أدوات التحكم والنشر المجاني على الإنترنت -->
+  <section id="publish-guide" class="py-16 lg:py-24 bg-gradient-to-br from-shorouq-900 via-shorouq-800 to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">
+            تحكم كامل ونشر مجاني 100% بدون تكاليف استضافة
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+            أدوات إدارة المحتوى والنشر المجاني بين يديك
+          </h2>
+          <p class="text-shorouq-100/90 text-sm sm:text-base leading-relaxed">
+            صُمم هذا الموقع ليكون نظاماً متكاملاً في ملف واحد سهل الإدارة: يمكنك تعديل النصوص، إضافة المشاريع، تحديث أرقام المتطوعين والمستفيدين، أخذ نسخة احتياطية JSON، وتصدير ملف الموقع الكامل لنشره مجاناً على الإنترنت خلال دقائق عبر منصات مجانية موثوقة.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="openCmsModal('overview')" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+              فتح لوحة التحكم الآن
+            </button>
+            <button onclick="downloadStandaloneHtml()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              تحميل ملف الموقع الجاهز (.html)
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div class="text-amber-300 font-extrabold text-sm mb-1">1. Netlify Drop (الأسرع)</div>
+            <p class="text-xs text-shorouq-100/85 leading-relaxed">
+              حمّل ملف الموقع بصيغة HTML ثم اسحبه وأفلته مباشرة في Netlify للحصول على رابط مجاني فوري على الإنترنت.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div class="text-amber-300 font-extrabold text-sm mb-1">2. GitHub Pages</div>
+            <p class="text-xs text-shorouq-100/85 leading-relaxed">
+              ارفع الملف إلى مستودع مجاني في GitHub وفعّل GitHub Pages لتشغيل الموقع باستضافة مجانية دائمة.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div class="text-amber-300 font-extrabold text-sm mb-1">3. Cloudflare Pages</div>
+            <p class="text-xs text-shorouq-100/85 leading-relaxed">
+              نشر مجاني فائق السرعة مع حماية SSL وشبكة توزيع عالمية عالية الموثوقية.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <div class="text-amber-300 font-extrabold text-sm mb-1">4. نسخ احتياطي JSON فوري</div>
+            <p class="text-xs text-shorouq-100/85 leading-relaxed">
+              احفظ بياناتك في ملف JSON واستعدها في أي متصفح أو جهاز آخر بنقرة واحدة دون فقدان أي تحديث.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل السفلي (Footer) -->
+  <footer class="bg-slate-950 text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <h3 class="text-lg font-extrabold text-white mb-2">منظمة شروق للتميز</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            منظمة تعمل في المجال الإنساني والتنموي والصحي والزراعي والإغاثي عبر محليات ولاية نهر النيل بالسودان.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-sm font-extrabold text-white mb-3">روابط سريعة</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li><a href="#programs" class="hover:text-amber-300 transition">البرامج والمشاريع</a></li>
+            <li><a href="#coverage" class="hover:text-amber-300 transition">التغطية الجغرافية</a></li>
+            <li><a href="#partners" class="hover:text-amber-300 transition">الشركاء والجهات</a></li>
+            <li><button onclick="openCmsModal('overview')" class="hover:text-amber-300 transition">لوحة التحكم والنشر</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-extrabold text-white mb-3">التواصل والإدارة</h4>
+          <p id="footerContactDisplay" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            ولاية نهر النيل - السودان • البريد: info@shorouq-excellence.org
+          </p>
+          <button onclick="openCmsModal('settings')" class="mt-3 inline-block text-xs font-bold text-shorouq-300 hover:text-shorouq-200 underline">
+            تحديث بيانات التواصل والمنظمة
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>© <span id="currentYear">2026</span> منظمة شروق للتميز — جميع الحقوق محفوظة.</span>
+        <span>منصة ويب تفاعلية مع لوحة إدارة ونشر مجانية مدمجة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة الإشعارات المخصصة (بديل آمن لـ alert) -->
+  <div id="toastBanner" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-shorouq-500/50 flex items-center gap-3 text-xs sm:text-sm font-semibold">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage">تم الحفظ بنجاح</span>
+  </div>
+
+  <!-- نافذة لوحة التحكم وإدارة المحتوى والنشر (CMS Modal) -->
+  <div id="cmsModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-sand-200 overflow-hidden my-4">
+      <!-- رأس لوحة التحكم -->
+      <div class="bg-shorouq-900 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">
+            نظام إدارة المحتوى والنشر المباشر
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold mt-1">لوحة تحكم منظمة شروق للتميز</h2>
+        </div>
+        <button onclick="closeCmsModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- تبويبات لوحة التحكم -->
+      <div class="bg-sand-100 border-b border-sand-200 px-4 sm:px-6 py-3 flex flex-wrap gap-2 text-xs sm:text-sm font-bold">
+        <button data-cms-tab="overview" onclick="switchCmsTab('overview')" class="cms-tab-btn px-3.5 py-2 rounded-xl bg-shorouq-600 text-white transition">
+          نظرة عامة وهوية الموقع
+        </button>
+        <button data-cms-tab="programs" onclick="switchCmsTab('programs')" class="cms-tab-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 hover:bg-sand-200/60 transition">
+          البرامج والمشاريع
+        </button>
+        <button data-cms-tab="metrics" onclick="switchCmsTab('metrics')" class="cms-tab-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 hover:bg-sand-200/60 transition">
+          المؤشرات والمحليات
+        </button>
+        <button data-cms-tab="partners" onclick="switchCmsTab('partners')" class="cms-tab-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 hover:bg-sand-200/60 transition">
+          الشركاء والجهات
+        </button>
+        <button data-cms-tab="announcements" onclick="switchCmsTab('announcements')" class="cms-tab-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 hover:bg-sand-200/60 transition">
+          شريط الإعلانات
+        </button>
+        <button data-cms-tab="publish" onclick="switchCmsTab('publish')" class="cms-tab-btn px-3.5 py-2 rounded-xl bg-amber-100 text-amber-950 hover:bg-amber-200 transition">
+          التصدير والنشر المجاني
+        </button>
+      </div>
+
+      <!-- محتوى التبويبات -->
+      <div id="cmsBody" class="p-6 max-h-[75vh] overflow-y-auto space-y-6">
+        <!-- يُحقن ديناميكياً حسب التبويب النشط -->
+      </div>
+    </div>
+  </div>
+
+  <!-- منطق التطبيق وإدارة البيانات والرسوم البيانية -->
+  <script>
+    const STORAGE_KEY = 'shorouq_excellence_site_data_v1';
+
+    // البيانات الافتراضية الكاملة لمنظمة شروق للتميز
+    const DEFAULT_DATA = {
+      org: {
+        name: 'منظمة شروق للتميز',
+        tagline: 'إغاثة إنسانية • صحة وتغذية • تنمية مجتمعية مستدامة',
+        heroTitle: 'منظمة شروق للتميز: نحو مجتمعات صحية ومستدامة في ولاية نهر النيل',
+        heroSubtitle: 'نعمل بروح الشراكة المجتمعية والمهنية الميدانية لتعزيز خدمات التغذية العلاجية والتكميلية، والرعاية الصحية الأولية، والزراعة المنزلية، والمياه والإصحاح البيئي، والإغاثة الإنسانية للمجتمعات الأكثر احتياجاً في محليات ولاية نهر النيل.',
+        contact: 'ولاية نهر النيل - السودان • البريد: info@shorouq-excellence.org'
+      },
+      announcement: {
+        text: 'توسيع خدمات التغذية العلاجية والتكميلية (TSFP) وتفعيل نقاط المتابعة الصحية في ولاية نهر النيل بدعم وشراكة إنسانية فاعلة.',
+        date: 'تحديث: ديسمبر 2026'
+      },
+      metrics: [
+        { id: 'm1', label: 'متطوعون في التوسع التغذوي', value: '90', suffix: 'متطوع' },
+        { id: 'm2', label: 'المحليات المستهدفة بالولاية', value: '7', suffix: 'محليات' },
+        { id: 'm3', label: 'القطاعات والأنشطة الأساسية', value: '4', suffix: 'قطاعات' },
+        { id: 'm4', label: 'مراكز ومستشفيات التنسيق', value: '3+', suffix: 'مستشفيات مرجعية' }
+      ],
+      programs: [
+        {
+          id: 'p-nutrition-tsfp',
+          sector: 'التغذية والصحة والمشاريع الميدانية',
+          badge: 'تغذية علاجية وتكميلية (TSFP)',
+          title: 'توسع برنامج التغذية التكميلية (TSFP) والتدخل التغذوي المتكامل',
+          summary: 'تنفيذ التوسع الميداني لخدمات التغذية التكميلية في محليات بربر، البحيرة، وعطبرة بحشد وتأهيل فرق متطوعين تصل إلى 90 متطوعاً، إلى جانب التدخل التغذوي المتكامل (Integrated Nutrition Intervention) ومشروع SHARE الذي يدمج التغذية والتحصين والصحة الإنجابية.',
+          locations: ['بربر', 'البحيرة', 'عطبرة', 'المتمة'],
+          highlights: [
+            'توسع TSFP عبر بربر، البحيرة، وعطبرة بما يصل إلى 90 متطوعاً',
+            'التدخل التغذوي المتكامل (Integrated Nutrition Intervention)',
+            'مشروع SHARE للتغذية، التحصين، والصحة الإنجابية'
+          ]
+        },
+        {
+          id: 'p-primary-health',
+          sector: 'التغذية والصحة والمشاريع الميدانية',
+          badge: 'الصحة الأولية والتنسيق المستشفياتي',
+          title: 'متابعة العيادات الصحية الأولية والتنسيق مع المستشفيات المرجعية',
+          summary: 'متابعة وتشغيل أنشطة مراكز الرعاية الصحية الأولية في محلية المتمة وتعزيز مسارات الإحالة والتكامل الصحي مع مستشفى الدامر، مستشفى العالياب، ومستشفى الزيداب لضمان استمرارية الرعاية للأمهات والأطفال.',
+          locations: ['المتمة', 'الدامر', 'العالياب', 'الزيداب'],
+          highlights: [
+            'متابعة مراكز الرعاية الصحية الأولية في المتمة',
+            'تنسيق وتكامل مع مستشفى الدامر ومستشفى العالياب',
+            'ربط ومتابعة مع مستشفى الزيداب لدعم الإحالة والخدمات'
+          ]
+        },
+        {
+          id: 'p-home-gardening',
+          sector: 'الزراعة المنزلية',
+          badge: 'الأمن الغذائي والزراعة المنزلية',
+          title: 'برنامج التدخل الزراعي والزراعة المنزلية في محلية الدامر',
+          summary: 'تعزيز الإنتاج الغذائي الأسري وتنويع مصادر الغذاء المحلي عبر مبادرات الزراعة المنزلية في محلية الدامر، بما يدعم صمود الأسر وتحسين التغذية اليومية بأسلوب مستدام.',
+          locations: ['الدامر'],
+          highlights: [
+            'تدخلات الزراعة المنزلية في محلية الدامر',
+            'تحسين التنوع الغذائي ودعم الاكتفاء الأسري',
+            'إشراك الأسر والمزارعين المحليين في التطبيق الميداني'
+          ]
+        },
+        {
+          id: 'p-wash-relief',
+          sector: 'المياه والصرف الصحي والنظافة (WASH) والإغاثة',
+          badge: 'WASH والتنمية والإغاثة الإنسانية',
+          title: 'برامج المياه والصرف الصحي والنظافة (WASH) والتنمية المجتمعية والإغاثة',
+          summary: 'تنفيذ أنشطة المياه والصرف الصحي وتعزيز النظافة الصحية والوقاية المجتمعية، متكاملة مع برامج التنمية المجتمعية والاستجابة الإغاثية الإنسانية لدعم الفئات المتأثرة.',
+          locations: ['محليات ولاية نهر النيل'],
+          highlights: [
+            'تدخلات المياه والصرف الصحي والنظافة (WASH)',
+            'مبادرات التنمية المجتمعية وبناء القدرات المحلية',
+            'الاستجابة الإغاثية الإنسانية للمجتمعات الأكثر احتياجاً'
+          ]
+        }
+      ],
+      districts: [
+        {
+          id: 'damar',
+          name: 'محلية الدامر',
+          intensity: 92,
+          sectorWeight: 28,
+          summary: 'محور مهم للتدخل الزراعي والزراعة المنزلية والتنسيق الصحي مع مستشفى الدامر والأنشطة التنموية والمجتمعية.',
+          interventions: ['الزراعة المنزلية', 'التنسيق مع مستشفى الدامر', 'التنمية المجتمعية والإغاثة']
+        },
+        {
+          id: 'atbara',
+          name: 'محلية عطبرة',
+          intensity: 88,
+          sectorWeight: 24,
+          summary: 'منطقة محورية لتوسع خدمات التغذية التكميلية (TSFP) والمتطوعين الميدانيين والتدخلات الصحية والتغذوية.',
+          interventions: ['توسع TSFP والمتطوعون', 'التدخل التغذوي المتكامل', 'الصحة والنظافة WASH']
+        },
+        {
+          id: 'matamma',
+          name: 'محلية المتمة',
+          intensity: 85,
+          sectorWeight: 20,
+          summary: 'تبرز فيها متابعة أنشطة مراكز الرعاية الصحية الأولية والتكامل الصحي والمجتمعي.',
+          interventions: ['متابعة العيادات الصحية الأولية', 'الخدمات الصحية والتغذوية', 'الإغاثة المجتمعية']
+        },
+        {
+          id: 'barbar',
+          name: 'محلية بربر',
+          intensity: 82,
+          sectorWeight: 12,
+          summary: 'مشمولة في توسع التغذية التكميلية (TSFP) وحشد المتطوعين الميدانيين للوصول إلى الأسر المستهدفة.',
+          interventions: ['توسع TSFP', 'حشد المتطوعين الميدانيين', 'التوعية والتغذية']
+        },
+        {
+          id: 'buhaira',
+          name: 'محلية البحيرة',
+          intensity: 78,
+          sectorWeight: 8,
+          summary: 'محطة أساسية ضمن توسع التغذية التكميلية (TSFP) وتقديم الدعم التغذوي والصحي للمجتمع.',
+          interventions: ['توسع TSFP', 'التغذية والصحة', 'الدعم المجتمعي']
+        },
+        {
+          id: 'shendi',
+          name: 'محلية شندي',
+          intensity: 70,
+          sectorWeight: 5,
+          summary: 'ضمن النطاق الجغرافي والتنموي والإغاثي للمنظمة في ولاية نهر النيل.',
+          interventions: ['التنمية المجتمعية', 'الإغاثة الإنسانية', 'التنسيق الميداني']
+        },
+        {
+          id: 'abuhamad',
+          name: 'محلية أبو حمد',
+          intensity: 65,
+          sectorWeight: 3,
+          summary: 'ضمن الامتداد الجغرافي لولاية نهر النيل في برامج الاستجابة والتنمية المجتمعية.',
+          interventions: ['الإغاثة الإنسانية', 'المياه والنظافة WASH', 'المبادرات المجتمعية']
+        }
+      ],
+      partners: [
+        {
+          id: 'wfp',
+          type: 'شريك أممي وإنساني',
+          name: 'برنامج الأغذية العالمي (WFP)',
+          desc: 'شراكة وتنسيق في مجالات الأمن الغذائي والتغذية ودعم الاستجابة الإنسانية.'
+        },
+        {
+          id: 'binaa',
+          type: 'منظمة دولية للتنمية',
+          name: 'منظمة بناء للتنمية الدولية',
+          desc: 'تعاون وتنسيق برامجي وميداني لتعزيز التنمية المجتمعية والخدمات الأساسية.'
+        },
+        {
+          id: 'smadar',
+          type: 'شريك تنموي وإنساني',
+          name: 'منظمة سمادر',
+          desc: 'شراكة في دعم المبادرات المجتمعية والبرامج التنموية والإنسانية في الولاية.'
+        },
+        {
+          id: 'hospitals',
+          type: 'مؤسسات صحية ومستشفيات',
+          name: 'مستشفى الدامر، العالياب، والزيداب',
+          desc: 'تكامل صحي وإحالة ومتابعة مع المرافق الصحية والمستشفيات في ولاية نهر النيل.'
+        },
+        {
+          id: 'community',
+          type: 'مبادرات مجتمعية وتطوعية',
+          name: 'المبادرات المجتمعية وفرق المتطوعين',
+          desc: 'شراكة قاعدية واسعة مع لجان الأحياء والمبادرات المحلية والمتطوعين (حتى 90 متطوعاً في التوسع التغذوي).'
+        }
+      ]
+    };
+
+    // حالة التطبيق الحالية
+    let state = loadState();
+    let activeSector = 'الكل';
+    let selectedDistrictId = state.districts[0]?.id || 'damar';
+    let districtsChartInstance = null;
+    let sectorsChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DATA),
+          ...parsed,
+          org: { ...DEFAULT_DATA.org, ...(parsed.org || {}) },
+          announcement: { ...DEFAULT_DATA.announcement, ...(parsed.announcement || {}) }
+        };
+      } catch (err) {
+        console.error('خطأ في قراءة البيانات المحفوظة:', err);
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('تعذر حفظ البيانات محلياً:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // عرض كامل للواجهة والرسوم البيانية
+    function renderAll() {
+      renderOrgAndAnnouncement();
+      renderHeroMetrics();
+      renderSectorFilters();
+      renderPrograms();
+      renderDistricts();
+      renderSelectedDistrictCard();
+      renderPartners();
+      renderCharts();
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    }
+
+    function renderOrgAndAnnouncement() {
+      document.getElementById('orgNameDisplay').textContent = state.org.name;
+      document.getElementById('orgTaglineDisplay').textContent = state.org.tagline;
+      document.getElementById('heroTitle').textContent = state.org.heroTitle;
+      document.getElementById('heroSubtitle').textContent = state.org.heroSubtitle;
+      document.getElementById('footerContactDisplay').textContent = state.org.contact;
+      document.getElementById('announcementText').textContent = state.announcement.text;
+      document.getElementById('announcementDate').textContent = state.announcement.date;
+    }
+
+    function renderHeroMetrics() {
+      const container = document.getElementById('heroMetricsGrid');
+      container.innerHTML = state.metrics.map(m => `
+        <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">${escapeHtml(m.value)}</div>
+          <div class="text-xs font-bold text-white mt-0.5">${escapeHtml(m.suffix)}</div>
+          <div class="text-[11px] text-shorouq-100 mt-1 leading-snug">${escapeHtml(m.label)}</div>
+        </div>
+      `).join('');
+    }
+
+    function getUniqueSectors() {
+      const sectors = new Set(['الكل']);
+      state.programs.forEach(p => {
+        if (p.sector) sectors.add(p.sector);
+      });
+      return Array.from(sectors);
+    }
+
+    function renderSectorFilters() {
+      const container = document.getElementById('sectorFilters');
+      const sectors = getUniqueSectors();
+      container.innerHTML = sectors.map(sec => {
+        const isActive = activeSector === sec;
+        return `
+          <button onclick="selectSector('${escapeAttr(sec)}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              isActive
+                ? 'bg-shorouq-600 text-white shadow-md'
+                : 'bg-white text-slate-700 border border-sand-200 hover:border-shorouq-300'
+            }">
+            ${escapeHtml(sec)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSector(sec) {
+      activeSector = sec;
+      renderSectorFilters();
+      renderPrograms();
+    }
+
+    function renderPrograms() {
+      const container = document.getElementById('programsGrid');
+      const list = activeSector === 'الكل'
+        ? state.programs
+        : state.programs.filter(p => p.sector === activeSector);
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl bg-white border border-sand-200 text-center text-slate-500 text-sm">
+            لا توجد برامج مسجلة في هذا التصنيف حالياً. يمكنك إضافة برنامج جديد من لوحة التحكم.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(prog => `
+        <article class="bg-white rounded-3xl p-6 sm:p-7 border border-sand-200 shadow-card hover:shadow-soft transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-shorouq-50 text-shorouq-800 border border-shorouq-200 text-xs font-extrabold">
+                ${escapeHtml(prog.badge || prog.sector)}
+              </span>
+              <span class="text-xs font-semibold text-sand-700">
+                ${escapeHtml(prog.sector)}
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2.5 leading-snug">
+              ${escapeHtml(prog.title)}
+            </h3>
+
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              ${escapeHtml(prog.summary)}
+            </p>
+
+            ${Array.isArray(prog.highlights) && prog.highlights.length ? `
+              <ul class="space-y-2 mb-5">
+                ${prog.highlights.map(h => `
+                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                    <span class="w-4 h-4 rounded-full bg-shorouq-100 text-shorouq-700 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">✓</span>
+                    <span>${escapeHtml(h)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : ''}
+          </div>
+
+          <div class="pt-4 border-t border-sand-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${(prog.locations || []).map(loc => `
+                <span class="px-2.5 py-1 rounded-lg bg-sand-100 text-slate-700 text-[11px] font-bold">
+                  ${escapeHtml(loc)}
+                </span>
+              `).join('')}
+            </div>
+            <button onclick="openCmsModal('programs')" class="text-xs font-bold text-shorouq-700 hover:text-shorouq-900 underline">
+              تعديل
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderDistricts() {
+      const container = document.getElementById('districtsList');
+      container.innerHTML = state.districts.map(d => {
+        const active = d.id === selectedDistrictId;
+        return `
+          <button onclick="selectDistrict('${escapeAttr(d.id)}')"
+            class="w-full text-right p-4 rounded-2xl border transition flex items-center justify-between gap-3 ${
+              active
+                ? 'bg-shorouq-700 text-white border-shorouq-700 shadow-md'
+                : 'bg-sand-50 hover:bg-sand-100 text-slate-800 border-sand-200'
+            }">
+            <div>
+              <div class="font-extrabold text-sm sm:text-base">${escapeHtml(d.name)}</div>
+              <div class="text-xs ${active ? 'text-shorouq-100' : 'text-slate-500'} mt-0.5 line-clamp-1">
+                ${escapeHtml((d.interventions || []).join(' • '))}
+              </div>
+            </div>
+            <div class="text-left shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-xl text-xs font-extrabold ${
+                active ? 'bg-amber-400 text-slate-950' : 'bg-white text-shorouq-700 border border-sand-200'
+              }">
+                ${Number(d.intensity) || 0}%
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDistrict(id) {
+      selectedDistrictId = id;
+      renderDistricts();
+      renderSelectedDistrictCard();
+    }
+
+    function renderSelectedDistrictCard() {
+      const container = document.getElementById('selectedDistrictCard');
+      const d = state.districts.find(item => item.id === selectedDistrictId) || state.districts[0];
+      if (!d) return;
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-extrabold text-shorouq-700 uppercase">تفاصيل المحلية المختارة</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${escapeHtml(d.name)}</h3>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-shorouq-600 text-white text-xs font-extrabold">
+            مؤشر النشاط الميداني: ${Number(d.intensity) || 0}%
+          </div>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          ${escapeHtml(d.summary)}
+        </p>
+        <div class="flex flex-wrap gap-2">
+          ${(d.interventions || []).map(tag => `
+            <span class="px-3 py-1 rounded-full bg-white border border-sand-200 text-slate-800 text-xs font-bold">
+              ${escapeHtml(tag)}
+            </span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderPartners() {
+      const container = document.getElementById('partnersGrid');
+      container.innerHTML = state.partners.map(pt => `
+        <div class="p-6 rounded-2xl bg-white border border-sand-200 shadow-sm hover:border-shorouq-300 transition">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-sand-100 text-sand-700 text-[11px] font-extrabold mb-3">
+            ${escapeHtml(pt.type)}
+          </span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-2">
+            ${escapeHtml(pt.name)}
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            ${escapeHtml(pt.desc)}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function renderCharts() {
+      const dCtx = document.getElementById('districtsChart');
+      const sCtx = document.getElementById('sectorsChart');
+      if (!dCtx || !sCtx || typeof Chart === 'undefined') return;
+
+      if (districtsChartInstance) districtsChartInstance.destroy();
+      if (sectorsChartInstance) sectorsChartInstance.destroy();
+
+      districtsChartInstance = new Chart(dCtx, {
+        type: 'bar',
+        data: {
+          labels: state.districts.map(d => d.name.replace('محلية ', '')),
+          datasets: [{
+            label: 'مؤشر النشاط (%)',
+            data: state.districts.map(d => Number(d.intensity) || 0),
+            backgroundColor: '#0f766e',
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 100 }
+          }
+        }
+      });
+
+      sectorsChartInstance = new Chart(sCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['التغذية والصحة', 'الزراعة المنزلية', 'المياه والنظافة WASH', 'التنمية والإغاثة'],
+          datasets: [{
+            data: [40, 20, 20, 20],
+            backgroundColor: ['#0f766e', '#d97706', '#0284c7', '#16a34a'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // ==================== نظام إدارة المحتوى والنشر (CMS) ====================
+    let currentCmsTab = 'overview';
+
+    function openCmsModal(tab = 'overview') {
+      currentCmsTab = tab;
+      document.getElementById('cmsModal').classList.remove('hidden');
+      renderCmsTab();
+    }
+
+    function closeCmsModal() {
+      document.getElementById('cmsModal').classList.add('hidden');
+    }
+
+    function switchCmsTab(tab) {
+      currentCmsTab = tab;
+      renderCmsTab();
+    }
+
+    function renderCmsTab() {
+      document.querySelectorAll('.cms-tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.cmsTab === currentCmsTab;
+        btn.classList.toggle('bg-shorouq-600', isCurrent && currentCmsTab !== 'publish');
+        btn.classList.toggle('text-white', isCurrent && currentCmsTab !== 'publish');
+      });
+
+      const body = document.getElementById('cmsBody');
+      if (currentCmsTab === 'overview') {
+        body.innerHTML = `
+          <form onsubmit="handleSaveOrg(event)" class="space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900">تعديل هوية المنظمة والواجهة الرئيسية</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المنظمة</label>
+                <input name="name" value="${escapeAttr(state.org.name)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-sm focus:outline-none focus:border-shorouq-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الشعار المختصر</label>
+                <input name="tagline" value="${escapeAttr(state.org.tagline)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-sm focus:outline-none focus:border-shorouq-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">العنوان الرئيسي في الواجهة (Hero)</label>
+              <input name="heroTitle" value="${escapeAttr(state.org.heroTitle)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-sm focus:outline-none focus:border-shorouq-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الرسالة التعريفية الرئيسية</label>
+              <textarea name="heroSubtitle" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-sm focus:outline-none focus:border-shorouq-500">${escapeHtml(state.org.heroSubtitle)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">بيانات التواصل في التذييل</label>
+              <input name="contact" value="${escapeAttr(state.org.contact)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-sm focus:outline-none focus:border-shorouq-500" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-shorouq-600 hover:bg-shorouq-700 text-white text-sm font-bold transition">
+                حفظ التغييرات
+              </button>
+            </div>
+          </form>
+        `;
+      } else if (currentCmsTab === 'programs') {
+        body.innerHTML = `
+          <div class="space-y-6">
+            <form onsubmit="handleAddProgram(event)" class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-900">إضافة برنامج أو مشروع ميداني جديد</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="title" placeholder="عنوان البرنامج أو المشروع" required class="px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+                <input name="sector" placeholder="القطاع (مثال: التغذية والصحة والمشاريع الميدانية)" required class="px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="badge" placeholder="وسم مختصر (مثال: TSFP)" class="px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+                <input name="locations" placeholder="المحليات مفصولة بفاصلة (مثال: الدامر، عطبرة)" class="px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+              </div>
+              <textarea name="summary" rows="2" placeholder="وصف المشروع وأهدافه..." required class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white"></textarea>
+              <input name="highlights" placeholder="أبرز النقاط مفصولة بفاصلة" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-shorouq-600 hover:bg-shorouq-700 text-white text-xs sm:text-sm font-bold transition">
+                + إضافة البرنامج
+              </button>
+            </form>
+
+            <div class="space-y-3">
+              <h4 class="text-sm font-extrabold text-slate-800">البرامج الحالية (${state.programs.length})</h4>
+              ${state.programs.map(p => `
+                <div class="p-4 rounded-2xl border border-sand-200 flex items-start justify-between gap-4 bg-white">
+                  <div>
+                    <span class="text-[11px] font-bold text-shorouq-700">${escapeHtml(p.sector)}</span>
+                    <div class="font-extrabold text-sm text-slate-900">${escapeHtml(p.title)}</div>
+                    <p class="text-xs text-slate-600 mt-1">${escapeHtml(p.summary)}</p>
+                  </div>
+                  <button onclick="deleteProgram('${escapeAttr(p.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold shrink-0 transition">
+                    حذف
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (currentCmsTab === 'metrics') {
+        body.innerHTML = `
+          <form onsubmit="handleSaveMetrics(event)" class="space-y-5">
+            <h3 class="text-base font-extrabold text-slate-900">تحديث المؤشرات الرقمية الرئيسية</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${state.metrics.map((m, idx) => `
+                <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-2">
+                  <label class="block text-xs font-bold text-slate-700">عنوان المؤشر #${idx + 1}</label>
+                  <input name="label_${idx}" value="${escapeAttr(m.label)}" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white" />
+                  <div class="grid grid-cols-2 gap-2">
+                    <input name="value_${idx}" value="${escapeAttr(m.value)}" placeholder="القيمة" class="px-3 py-2 rounded-xl border border-sand-300 text-xs font-bold bg-white" />
+                    <input name="suffix_${idx}" value="${escapeAttr(m.suffix)}" placeholder="الوحدة" class="px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <h3 class="text-base font-extrabold text-slate-900 pt-2">تحديث مؤشر النشاط (%) حسب المحلية</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${state.districts.map((d, idx) => `
+                <div class="p-3.5 rounded-2xl border border-sand-200 flex items-center justify-between gap-3 bg-white">
+                  <span class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtml(d.name)}</span>
+                  <input type="number" min="0" max="100" name="district_intensity_${idx}" value="${Number(d.intensity) || 0}" class="w-24 px-3 py-1.5 rounded-xl border border-sand-300 text-xs font-bold text-center" />
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-shorouq-600 hover:bg-shorouq-700 text-white text-sm font-bold transition">
+                حفظ المؤشرات وتحديث الرسوم
+              </button>
+            </div>
+          </form>
+        `;
+      } else if (currentCmsTab === 'partners') {
+        body.innerHTML = `
+          <div class="space-y-5">
+            <form onsubmit="handleAddPartner(event)" class="p-4 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-900">إضافة شريك أو جهة داعمة / مبادرة</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="name" placeholder="اسم الشريك أو الجهة" required class="px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+                <input name="type" placeholder="تصنيف الشراكة (مثال: شريك إنساني)" required class="px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+              </div>
+              <input name="desc" placeholder="نبذة مختصرة عن طبيعة الشراكة أو التنسيق" required class="w-full px-3.5 py-2 rounded-xl border border-sand-300 text-sm bg-white" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-shorouq-600 hover:bg-shorouq-700 text-white text-xs sm:text-sm font-bold transition">
+                + إضافة شريك
+              </button>
+            </form>
+
+            <div class="space-y-2.5">
+              ${state.partners.map(pt => `
+                <div class="p-4 rounded-2xl border border-sand-200 flex items-center justify-between gap-3 bg-white">
+                  <div>
+                    <div class="font-extrabold text-sm text-slate-900">${escapeHtml(pt.name)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(pt.type)})</span></div>
+                    <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(pt.desc)}</p>
+                  </div>
+                  <button onclick="deletePartner('${escapeAttr(pt.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold shrink-0">
+                    حذف
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (currentCmsTab === 'announcements') {
+        body.innerHTML = `
+          <form onsubmit="handleSaveAnnouncement(event)" class="space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900">تحديث شريط الإعلانات العاجلة والمستجدات</h3>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">نص الإعلان</label>
+              <textarea name="text" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-sm">${escapeHtml(state.announcement.text)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ / وسم التحديث</label>
+              <input name="date" value="${escapeAttr(state.announcement.date)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-sm" />
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-shorouq-600 hover:bg-shorouq-700 text-white text-sm font-bold transition">
+                نشر الإعلان
+              </button>
+            </div>
+          </form>
+        `;
+      } else if (currentCmsTab === 'publish') {
+        body.innerHTML = `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-shorouq-50 border border-shorouq-200 space-y-3">
+              <h3 class="text-base font-extrabold text-shorouq-900">تصدير الموقع والنسخة الاحتياطية</h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                يمكنك تحميل ملف HTML الكامل الذي يتضمن جميع تعديلاتك الحالية لنشره مجاناً على الإنترنت، أو تصدير/استيراد ملف بيانات JSON كنسخة احتياطية.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button onclick="downloadStandaloneHtml()" class="px-4 py-2.5 rounded-xl bg-shorouq-600 hover:bg-shorouq-700 text-white text-xs sm:text-sm font-bold transition">
+                  تحميل ملف الموقع الكامل (.html)
+                </button>
+                <button onclick="exportJsonBackup()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-sand-100 text-slate-800 border border-sand-300 text-xs sm:text-sm font-bold transition">
+                  تصدير نسخة احتياطية (JSON)
+                </button>
+                <label class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold cursor-pointer transition">
+                  استيراد نسخة احتياطية (JSON)
+                  <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+                </label>
+                <button onclick="resetDefaultData()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold transition">
+                  استعادة البيانات الافتراضية
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-sand-50 border border-sand-200 space-y-3">
+              <h4 class="text-sm font-extrabold text-slate-900">خطوات نشر الموقع مجاناً على الإنترنت (بدون رسوم):</h4>
+              <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <li><strong>عبر Netlify Drop:</strong> اضغط على "تحميل ملف الموقع الكامل (.html)"، ثم ادخل إلى موقع <span class="font-bold text-shorouq-700">app.netlify.com/drop</span> واسحب الملف أو المجلد لتحصل فوراً على رابط مجاني مباشر.</li>
+                <li><strong>عبر GitHub Pages:</strong> أنشئ حساباً مجانياً على GitHub، أنشئ مستودعاً جديداً (Repository)، ارفع الملف باسم <code class="px-1.5 py-0.5 bg-white rounded border">index.html</code>، ثم فعّل Pages من إعدادات المستودع.</li>
+                <li><strong>عبر Cloudflare Pages:</strong> ارفع الملف عبر Git أو واجهة Cloudflare Pages للحصول على استضافة مجانية سريعة مع شهادة أمان SSL.</li>
+              </ol>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function handleSaveOrg(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.org = {
+        name: fd.get('name').trim(),
+        tagline: fd.get('tagline').trim(),
+        heroTitle: fd.get('heroTitle').trim(),
+        heroSubtitle: fd.get('heroSubtitle').trim(),
+        contact: fd.get('contact').trim()
+      };
+      saveState();
+      renderOrgAndAnnouncement();
+      showToast('تم حفظ بيانات المنظمة والواجهة بنجاح');
+    }
+
+    function handleAddProgram(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const locs = (fd.get('locations') || '').split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      const highs = (fd.get('highlights') || '').split(/[,،]/).map(s => s.trim()).filter(Boolean);
+
+      state.programs.unshift({
+        id: 'prog-' + Date.now(),
+        title: fd.get('title').trim(),
+        sector: fd.get('sector').trim(),
+        badge: (fd.get('badge') || '').trim() || fd.get('sector').trim(),
+        summary: fd.get('summary').trim(),
+        locations: locs.length ? locs : ['ولاية نهر النيل'],
+        highlights: highs
+      });
+      saveState();
+      activeSector = 'الكل';
+      renderSectorFilters();
+      renderPrograms();
+      renderCmsTab();
+      showToast('تمت إضافة البرنامج الميداني الجديد');
+    }
+
+    function deleteProgram(id) {
+      state.programs = state.programs.filter(p => p.id !== id);
+      saveState();
+      renderSectorFilters();
+      renderPrograms();
+      renderCmsTab();
+      showToast('تم حذف البرنامج');
+    }
+
+    function handleSaveMetrics(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.metrics = state.metrics.map((m, idx) => ({
+        ...m,
+        label: (fd.get(`label_${idx}`) || m.label).trim(),
+        value: (fd.get(`value_${idx}`) || m.value).trim(),
+        suffix: (fd.get(`suffix_${idx}`) || m.suffix).trim()
+      }));
+      state.districts = state.districts.map((d, idx) => ({
+        ...d,
+        intensity: Math.max(0, Math.min(100, Number(fd.get(`district_intensity_${idx}`) ?? d.intensity) || 0))
+      }));
+      saveState();
+      renderHeroMetrics();
+      renderDistricts();
+      renderSelectedDistrictCard();
+      renderCharts();
+      showToast('تم تحديث المؤشرات والرسوم البيانية');
+    }
+
+    function handleAddPartner(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.partners.push({
+        id: 'pt-' + Date.now(),
+        name: fd.get('name').trim(),
+        type: fd.get('type').trim(),
+        desc: fd.get('desc').trim()
+      });
+      saveState();
+      renderPartners();
+      renderCmsTab();
+      showToast('تمت إضافة الشريك بنجاح');
+    }
+
+    function deletePartner(id) {
+      state.partners = state.partners.filter(p => p.id !== id);
+      saveState();
+      renderPartners();
+      renderCmsTab();
+      showToast('تم حذف الشريك');
+    }
+
+    function handleSaveAnnouncement(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.announcement = {
+        text: fd.get('text').trim(),
+        date: fd.get('date').trim()
+      };
+      saveState();
+      renderOrgAndAnnouncement();
+      showToast('تم تحديث شريط الإعلانات');
+    }
+
+    // تصدير ملف HTML كامل يتضمن أحدث حالة محفوظة كقيمة افتراضية
+    function downloadStandaloneHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        // إزالة المودال المفتوح أو القوائم المؤقتة من النسخة المصدرة
+        const cmsModal = clone.querySelector('#cmsModal');
+        if (cmsModal) cmsModal.classList.add('hidden');
+        const mobileMenu = clone.querySelector('#mobileMenu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+
+        // حقن البيانات الحالية داخل DEFAULT_DATA في النسخة المصدرة
+        const serializedState = JSON.stringify(state, null, 2);
+        let htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        htmlContent = htmlContent.replace(
+          /const DEFAULT_DATA = \{[\s\S]*?\n    \};/,
+          'const DEFAULT_DATA = ' + serializedState + ';'
+        );
+
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        triggerDownload(blob, 'shorouq-excellence-index.html');
+        showToast('تم تحميل ملف الموقع الكامل (shorouq-excellence-index.html)');
+      } catch (err) {
+        console.error(err);
+        showToast('حدث خطأ أثناء تصدير ملف HTML');
+      }
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      triggerDownload(blob, 'shorouq-backup-' + new Date().toISOString().slice(0, 10) + '.json');
+      showToast('تم تصدير النسخة الاحتياطية JSON');
+    }
+
+    function importJsonBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(String(ev.target?.result || '{}'));
+          if (!parsed || typeof parsed !== 'object') throw new Error('ملف غير صالح');
+          state = {
+            ...structuredClone(DEFAULT_DATA),
+            ...parsed,
+            org: { ...DEFAULT_DATA.org, ...(parsed.org || {}) },
+            announcement: { ...DEFAULT_DATA.announcement, ...(parsed.announcement || {}) }
+          };
+          saveState();
+          renderAll();
+          renderCmsTab();
+          showToast('تم استيراد النسخة الاحتياطية وتحديث الموقع');
+        } catch (err) {
+          showToast('تعذر قراءة ملف JSON، تأكد من صحة الملف');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function resetDefaultData() {
+      state = structuredClone(DEFAULT_DATA);
+      saveState();
+      activeSector = 'الكل';
+      selectedDistrictId = state.districts[0].id;
+      renderAll();
+      renderCmsTab();
+      showToast('تمت استعادة البيانات الافتراضية');
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // دوال حماية النصوص من XSS
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, '&#96;');
+    }
+
+    // تهيئة الصفحة عند التحميل
+    document.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
