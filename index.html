@@ -3185,3 +3185,507 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
                   "<li><strong>2. بناء القدرات (4 أنشطة):</strong> تدريب كوادر مجتمعية وفنية وتدريب فريق إذاعة شندي لبث الرسائل.</li>" +
                   "<li><strong>3. المتابعة والدعم (4 أنشطة):</strong> زيارتان إشرافيتان وصرف حوافز الكوادر لضمان الاستمرارية.</li>" +
                 "</ul>" +
+<style id="shorouq-interactive-projects-style">
+  /* إخفاء أي أقسام مفرودة قديمة لمشروع شير خارج المشغل التفاعلي */
+  #shorouqShareProjectSection,
+  #shorouqShareFullReportSection,
+  #shorouqShirFullReport {
+    display: none !important;
+  }
+
+  .sh-projects-hub {
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 16px;
+    direction: rtl;
+  }
+
+  .sh-hub-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .sh-hub-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-hub-sub {
+    margin: 4px 0 0 0;
+    font-size: 13.5px;
+    color: #475569;
+  }
+
+  .sh-projects-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .sh-project-choice {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #0f172a;
+  }
+
+  .sh-project-choice:hover {
+    border-color: #1cabe2;
+    box-shadow: 0 4px 12px rgba(0, 90, 156, 0.08);
+  }
+
+  .sh-project-choice.is-active {
+    background: #005a9c;
+    border-color: #005a9c;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 90, 156, 0.18);
+  }
+
+  .sh-choice-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e6f6fd;
+    color: #005a9c;
+    margin-bottom: 8px;
+  }
+
+  .sh-project-choice.is-active .sh-choice-tag {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .sh-choice-name {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .sh-choice-brief {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .sh-project-workspace {
+    display: none;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #005a9c;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(11, 45, 91, 0.08);
+    color: #0f172a;
+  }
+
+  .sh-project-workspace.is-open {
+    display: block;
+  }
+
+  .sh-ws-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .sh-ws-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-ws-close {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sh-ws-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .sh-ws-tab {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sh-ws-tab.is-active {
+    background: #0b2d5b;
+    color: #ffffff;
+    border-color: #0b2d5b;
+  }
+
+  .sh-ws-pane {
+    display: none;
+  }
+
+  .sh-ws-pane.is-active {
+    display: block;
+  }
+
+  .sh-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sh-kpi-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .sh-kpi-val {
+    font-size: 21px;
+    font-weight: 800;
+    color: #005a9c;
+  }
+
+  .sh-kpi-lbl {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 4px;
+  }
+
+  .sh-kpi-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .sh-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .sh-info-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .sh-info-card h5 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-info-card ul {
+    margin: 0;
+    padding-right: 18px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #1e293b;
+  }
+
+  .sh-tbl-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+
+  .sh-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .sh-tbl th,
+  .sh-tbl td {
+    border: 1px solid #e2e8f0;
+    padding: 9px 10px;
+    text-align: right;
+  }
+
+  .sh-tbl th {
+    background: #0b2d5b;
+    color: #ffffff;
+  }
+
+  .sh-tbl tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .sh-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .sh-media-grid figure {
+    margin: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .sh-media-grid img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sh-media-grid figcaption {
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+</style>
+
+<script id="shorouq-interactive-projects-script">
+  (function () {
+    var projectsCatalog = [
+      {
+        id: "shir",
+        tag: "أكتوبر 2026 • إنجاز 100%",
+        name: "مشروع شير (SHIR / SHARE)",
+        brief: "دعم تغيير السلوك الاجتماعي (SBC) وتعزيز الصحة والتغذية والتحصين والصحة الإنجابية في محلية المتمة.",
+        indicators: [
+          { val: "100%", lbl: "متوسط الإنجاز", sub: "9 من 9 أنشطة مكتملة" },
+          { val: "60", lbl: "كوادر SBC مدرَّبة", sub: "20 تغذية · 20 تحصين · 10 قابلات · 10 SBC" },
+          { val: "2", lbl: "زيارات إشرافية", sub: "وصرف حوافز (4 أشهر + 3 أشهر)" },
+          { val: "1", lbl: "إذاعة شندي", sub: "بث رسائل SBC للمجتمع" }
+        ],
+        geoAndAnalysis: {
+          geoTitle: "النطاق الجغرافي والشراكة الإعلامية",
+          geoItems: [
+            "منطقة التنفيذ: محلية المتمة – ولاية نهر النيل.",
+            "الشراكة الإعلامية: إذاعة شندي لتدريب الفريق وبث رسائل تغيير السلوك الاجتماعي (SBC) إلى المجتمع.",
+            "الجهة المنفِّذة: منظمة شروق للتميز (تقرير مقدَّم إلى المانح — أكتوبر 2026)."
+          ],
+          analysisTitle: "التحليل الميداني ومنهجية التنفيذ",
+          analysisItems: [
+            "المكوّن 1 — صياغة الرسائل (نشاط 1): اجتماع صياغة رسائل SBC لتوحيد المحتوى قبل التدريب والبث.",
+            "المكوّن 2 — بناء القدرات (4 أنشطة): تدريب 60 كادراً مجتمعياً وفنياً وتدريب فريق إذاعة شندي.",
+            "المكوّن 3 — المتابعة والدعم (4 أنشطة): زيارتان إشرافيتان وصرف حوافز الكوادر لضمان الاستمرارية."
+          ]
+        },
+        reportRows: [
+          ["1", "اجتماع صياغة رسائل SBC", "اجتماع", "1", "1", "100%", "منجز"],
+          ["2", "تدريب فريق إذاعة شندي على رسائل SBC", "تدريب", "1", "1", "100%", "منجز"],
+          ["3", "تدريب كوادر التغذية في معالجة سوء التغذية الحاد المتوسط", "كادر", "20", "20", "100%", "منجز"],
+          ["4", "تدريب كوادر التحصين في التحصين الموسع", "كادر", "20", "20", "100%", "منجز"],
+          ["5", "تدريب القابلات في الصحة الإنجابية", "كادر", "10", "10", "100%", "منجز"],
+          ["6", "الزيارة الإشرافية الأولى", "زيارة", "1", "1", "100%", "منجز"],
+          ["7", "صرف حوافز 4 أشهر", "شهر", "4", "4", "100%", "منجز"],
+          ["8", "الزيارة الإشرافية الثانية", "زيارة", "1", "1", "100%", "منجز"],
+          ["9", "صرف حوافز 3 أشهر", "شهر", "3", "3", "100%", "منجز"]
+        ],
+        futureSteps: [
+          "تدريبات تنشيطية للكوادر.",
+          "قياس أثر الرسائل الإذاعية على المجتمع.",
+          "توسيع التغطية لقرى إضافية.",
+          "توثيق الدروس المستفادة ومشاركتها مع المانح."
+        ],
+        images: [
+          {
+            src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-2.jpg.jfif",
+            caption: "تنفيذ أنشطة مشروع شير — محلية المتمة"
+          },
+          {
+            src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-3.jpg.jfif",
+            caption: "بناء القدرات والتدريب الفني للكوادر"
+          }
+        ]
+      }
+    ];
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (document.getElementById("shorouqProjectsHub")) return;
+
+      var hub = document.createElement("section");
+      hub.id = "shorouqProjectsHub";
+      hub.className = "sh-projects-hub";
+
+      var choicesHtml = projectsCatalog
+        .map(function (p) {
+          return (
+            '<button type="button" class="sh-project-choice" data-project-id="' + p.id + '">' +
+              '<span class="sh-choice-tag">' + p.tag + "</span>" +
+              '<h4 class="sh-choice-name">' + p.name + "</h4>" +
+              '<p class="sh-choice-brief">' + p.brief + "</p>" +
+            "</button>"
+          );
+        })
+        .join("");
+
+      hub.innerHTML =
+        '<div class="sh-hub-header">' +
+          "<div>" +
+            '<h3 class="sh-hub-title">المشاريع المنفّذة</h3>' +
+            '<p class="sh-hub-sub">اختر المشروع لعرض مؤشراته، نطاقه الجغرافي والتحليل الميداني، والتقرير الكامل داخله.</p>' +
+          "</div>" +
+        "</div>" +
+        '<div class="sh-projects-selector">' + choicesHtml + "</div>" +
+        '<div class="sh-project-workspace" id="shProjectWorkspace"></div>';
+
+      var footer = document.querySelector("footer") || document.body.lastElementChild;
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(hub, footer);
+      } else {
+        document.body.appendChild(hub);
+      }
+
+      var workspace = document.getElementById("shProjectWorkspace");
+      var choiceBtns = hub.querySelectorAll(".sh-project-choice");
+
+      function renderProjectWorkspace(proj) {
+        var kpisHtml = proj.indicators
+          .map(function (k) {
+            return (
+              '<div class="sh-kpi-box">' +
+                '<div class="sh-kpi-val">' + k.val + "</div>" +
+                '<div class="sh-kpi-lbl">' + k.lbl + "</div>" +
+                '<div class="sh-kpi-sub">' + k.sub + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        var geoLis = proj.geoAndAnalysis.geoItems.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+        var anaLis = proj.geoAndAnalysis.analysisItems.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+        var futLis = proj.futureSteps.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+
+        var rowsHtml = proj.reportRows
+          .map(function (r) {
+            return (
+              "<tr>" +
+                "<td>" + r[0] + "</td>" +
+                "<td>" + r[1] + "</td>" +
+                "<td>" + r[2] + "</td>" +
+                "<td>" + r[3] + "</td>" +
+                "<td>" + r[4] + "</td>" +
+                "<td>" + r[5] + "</td>" +
+                "<td>" + r[6] + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        var imgsHtml = proj.images
+          .map(function (im) {
+            return (
+              "<figure>" +
+                '<img src="' + im.src + '" alt="' + im.caption + '">' +
+                "<figcaption>" + im.caption + "</figcaption>" +
+              "</figure>"
+            );
+          })
+          .join("");
+
+        workspace.innerHTML =
+          '<div class="sh-ws-top">' +
+            '<h4 class="sh-ws-title">' + proj.name + "</h4>" +
+            '<button type="button" class="sh-ws-close" id="shCloseWorkspaceBtn">إغلاق التفاصيل</button>' +
+          "</div>" +
+          '<div class="sh-ws-tabs">' +
+            '<button type="button" class="sh-ws-tab is-active" data-tab="indicators">أبرز المؤشرات</button>' +
+            '<button type="button" class="sh-ws-tab" data-tab="geo">النطاق الجغرافي والتحليل الميداني</button>' +
+            '<button type="button" class="sh-ws-tab" data-tab="report">تقرير الإنجاز الكامل (أكتوبر 2026)</button>' +
+          "</div>" +
+          '<div class="sh-ws-pane is-active" data-pane="indicators">' +
+            '<div class="sh-kpi-row">' + kpisHtml + "</div>" +
+            '<div class="sh-media-grid">' + imgsHtml + "</div>" +
+          "</div>" +
+          '<div class="sh-ws-pane" data-pane="geo">' +
+            '<div class="sh-info-grid">' +
+              '<div class="sh-info-card"><h5>' + proj.geoAndAnalysis.geoTitle + "</h5><ul>" + geoLis + "</ul></div>" +
+              '<div class="sh-info-card"><h5>' + proj.geoAndAnalysis.analysisTitle + "</h5><ul>" + anaLis + "</ul></div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="sh-ws-pane" data-pane="report">' +
+            '<div class="sh-tbl-wrap">' +
+              '<table class="sh-tbl">' +
+                "<thead><tr><th>#</th><th>النشاط / المؤشر</th><th>الوحدة</th><th>المستهدف</th><th>المنجز</th><th>النسبة</th><th>الحالة</th></tr></thead>" +
+                "<tbody>" + rowsHtml + "</tbody>" +
+              "</table>" +
+            "</div>" +
+            '<div class="sh-info-card" style="margin-top:14px;"><h5>الخطوات القادمة المقترحة</h5><ul>' + futLis + "</ul></div>" +
+          "</div>";
+
+        workspace.classList.add("is-open");
+
+        workspace.querySelectorAll(".sh-ws-tab").forEach(function (tabBtn) {
+          tabBtn.addEventListener("click", function () {
+            var targetTab = tabBtn.getAttribute("data-tab");
+            workspace.querySelectorAll(".sh-ws-tab").forEach(function (b) { b.classList.remove("is-active"); });
+            workspace.querySelectorAll(".sh-ws-pane").forEach(function (p) { p.classList.remove("is-active"); });
+            tabBtn.classList.add("is-active");
+            var activePane = workspace.querySelector('.sh-ws-pane[data-pane="' + targetTab + '"]');
+            if (activePane) activePane.classList.add("is-active");
+          });
+        });
+
+        var closeBtn = document.getElementById("shCloseWorkspaceBtn");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", function () {
+            workspace.classList.remove("is-open");
+            choiceBtns.forEach(function (b) { b.classList.remove("is-active"); });
+          });
+        }
+      }
+
+      choiceBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pid = btn.getAttribute("data-project-id");
+          var selected = projectsCatalog.find(function (item) { return item.id === pid; });
+          if (!selected) return;
+
+          var wasActive = btn.classList.contains("is-active") && workspace.classList.contains("is-open");
+          choiceBtns.forEach(function (b) { b.classList.remove("is-active"); });
+
+          if (wasActive) {
+            workspace.classList.remove("is-open");
+          } else {
+            btn.classList.add("is-active");
+            renderProjectWorkspace(selected);
+          }
+        });
+      });
+    });
+  })();
+</script>
