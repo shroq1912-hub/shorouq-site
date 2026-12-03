@@ -1976,3 +1976,93 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<script id="shorouq-footer-email-and-hide-phrase">
+  (function () {
+    var targetEmail = "shroq1912@gmail.com";
+    var hiddenPhrase = "منصة ويب تفاعلية مع لوحة إدارة ونشر مجانية مدمجة";
+
+    function hidePhraseInDom() {
+      // إخفاء أي عنصر نصي أو حاوية قصيرة تحتوي على العبارة المحددة
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var textNodes = [];
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.indexOf(hiddenPhrase) !== -1) {
+          textNodes.push(node);
+        }
+      }
+
+      textNodes.forEach(function (tn) {
+        var parent = tn.parentElement;
+        if (!parent || parent.closest("#shorouqHeroSlider")) return;
+
+        // إذا كان العنصر يحتوي على العبارة فقط أو نص قصير مطابق لها، نخفيه أو نزيل العبارة منه
+        var cleanParentText = (parent.innerText || parent.textContent || "").trim();
+        if (cleanParentText === hiddenPhrase || cleanParentText.length <= hiddenPhrase.length + 20) {
+          parent.style.setProperty("display", "none", "important");
+        } else {
+          tn.nodeValue = tn.nodeValue.replace(hiddenPhrase, "");
+        }
+      });
+    }
+
+    function ensureFooterEmail() {
+      var footer = document.querySelector("footer");
+      if (!footer) return;
+
+      // التحقق مما إذا كان البريد مضافاً مسبقاً داخل التذييل
+      if ((footer.innerText || footer.textContent || "").indexOf(targetEmail) !== -1) {
+        return;
+      }
+
+      // محاولة استبدال نص أو بريد إلكتروني وهمي/placeholder داخل التذييل إن وجد
+      var links = footer.querySelectorAll("a[href^='mailto:']");
+      if (links.length > 0) {
+        links[0].setAttribute("href", "mailto:" + targetEmail);
+        links[0].textContent = targetEmail;
+        return;
+      }
+
+      // إضافة كتلة بريد إلكتروني واضحة في أسفل التذييل
+      var emailBox = document.createElement("div");
+      emailBox.id = "shorouqFooterEmailBox";
+      emailBox.style.cssText =
+        "margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.18);font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;";
+      emailBox.innerHTML =
+        '<span>البريد الإلكتروني:</span>' +
+        '<a href="mailto:' + targetEmail + '" dir="ltr" style="color:#ffffff;text-decoration:underline;font-weight:700;">' +
+        targetEmail +
+        "</a>";
+
+      footer.appendChild(emailBox);
+    }
+
+    function runUpdates() {
+      if (!document.body) return;
+      hidePhraseInDom();
+      ensureFooterEmail();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", runUpdates);
+    } else {
+      runUpdates();
+    }
+
+    setTimeout(runUpdates, 300);
+    setTimeout(runUpdates, 1000);
+
+    var observer = new MutationObserver(runUpdates);
+    function startObserving() {
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+    }
+
+    if (document.body) {
+      startObserving();
+    } else {
+      document.addEventListener("DOMContentLoaded", startObserving);
+    }
+  })();
+</script>
