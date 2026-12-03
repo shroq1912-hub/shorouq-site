@@ -2242,3 +2242,111 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<style id="shorouq-green-boxes-to-blue-style">
+  /* تحويل العناصر الخضراء التي تحتوي على مربعات/بطاقات إلى لون أزرق واضح */
+  .bg-green-700:has(div),
+  .bg-green-800:has(div),
+  .bg-green-900:has(div),
+  .bg-emerald-700:has(div),
+  .bg-emerald-800:has(div),
+  .bg-emerald-900:has(div) {
+    background-color: #1d4ed8 !important;
+  }
+</style>
+
+<script id="shorouq-green-boxes-to-blue-script">
+  (function () {
+    function parseRgb(str) {
+      if (!str) return null;
+      var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (!m) return null;
+      return {
+        r: parseInt(m[1], 10),
+        g: parseInt(m[2], 10),
+        b: parseInt(m[3], 10),
+        a: m[4] !== undefined ? parseFloat(m[4]) : 1
+      };
+    }
+
+    function isGreenColor(c) {
+      if (!c || c.a === 0) return false;
+      return c.g > c.r + 18 && c.g > c.b + 8;
+    }
+
+    function convertGreenBoxContainersToBlue() {
+      if (!document.body) return;
+
+      var blocks = document.querySelectorAll("section, div, article, aside");
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        if (!el || el === document.body || el === document.documentElement) continue;
+        if (el.closest("#shorouqHeroSlider") || el.querySelector("#shorouqHeroSlider")) continue;
+
+        // فحص ما إذا كان العنصر يحتوي على مربعات أو بطاقات فرعية (مثل شبكة بطاقات أو صناديق متعددة)
+        var innerBoxes = el.querySelectorAll("div, article, li");
+        var hasBoxes = innerBoxes.length >= 2;
+        if (!hasBoxes) continue;
+
+        var cs = window.getComputedStyle(el);
+        var bg = parseRgb(cs.backgroundColor);
+        var bgImg = cs.backgroundImage || "";
+
+        var hasGreenBg = isGreenColor(bg);
+        var hasGreenGrad =
+          bgImg !== "none" &&
+          /green|emerald|lime|teal|0,\s*128,\s*0|21,\s*128,\s*61|22,\s*163,\s*74|34,\s*197,\s*94|5,\s*150,\s*105|16,\s*185,\s*129/i.test(
+            bgImg
+          );
+
+        if (hasGreenBg || hasGreenGrad) {
+          el.style.setProperty("background-color", "#1d4ed8", "important");
+          if (hasGreenGrad) {
+            el.style.setProperty(
+              "background-image",
+              "linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)",
+              "important"
+            );
+          }
+
+          // تحويل أي مربعات/بطاقات خضراء داخل نفس الحاوية إلى أزرق متناسق مع الحفاظ على وضوحها
+          var children = el.querySelectorAll("div, article");
+          for (var j = 0; j < children.length; j++) {
+            var child = children[j];
+            var cStyle = window.getComputedStyle(child);
+            var cBg = parseRgb(cStyle.backgroundColor);
+            if (isGreenColor(cBg)) {
+              child.style.setProperty("background-color", "#1e40af", "important");
+            }
+          }
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", convertGreenBoxContainersToBlue);
+    } else {
+      convertGreenBoxContainersToBlue();
+    }
+
+    setTimeout(convertGreenBoxContainersToBlue, 300);
+    setTimeout(convertGreenBoxContainersToBlue, 1000);
+
+    var observer = new MutationObserver(convertGreenBoxContainersToBlue);
+    function startObserving() {
+      if (document.body) {
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["style", "class"]
+        });
+      }
+    }
+
+    if (document.body) {
+      startObserving();
+    } else {
+      document.addEventListener("DOMContentLoaded", startObserving);
+    }
+  })();
+</script>
