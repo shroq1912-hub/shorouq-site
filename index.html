@@ -2227,14 +2227,18 @@
     if(s)s.remove();
     return;
   }
-  var phrases=["لوحة تحكم","إدارة الموقع","تعديل الإعلان","تحديث الأرقام","نظام إدارة المحتوى","إضافة مشروع"];
-  document.querySelectorAll("button,a,div,span").forEach(function(el){
-    if(el.children.length>3)return;
-    var txt=(el.textContent||"").trim();
-    var clk=el.getAttribute("onclick")||"";
-    if(clk.indexOf("openCmsModal")!==-1||phrases.some(function(p){return txt.indexOf(p)!==-1;})){
-      el.style.setProperty("display","none","important");
-    }
-  });
+  var phrases=["لوحة تحكم","إدارة الموقع","تعديل الإعلان","تحديث الأرقام","نظام إدارة المحتوى","إضافة مشروع","تصدير ونشر"];
+  function hideAdminElements(){
+    document.querySelectorAll("button,a,div,span").forEach(function(el){
+      if(el.children.length>3)return;
+      var txt=(el.textContent||"").trim();
+      var clk=el.getAttribute("onclick")||"";
+      if(clk.indexOf("openCmsModal")!==-1||phrases.some(function(p){return txt.indexOf(p)!==-1;})){
+        el.remove();
+      }
+    });
+  }
+  hideAdminElements();
+  setTimeout(hideAdminElements,800);
 })();
 </script>
