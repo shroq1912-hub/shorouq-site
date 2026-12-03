@@ -2218,8 +2218,23 @@
         });
       &lt;/script&gt;
    <style id="visitor-hide-admin">
-button[onclick*="openCmsModal"],[id*="cms"],[id*="admin"],[id*="dashboard"],[class*="cms-modal"],[class*="admin-panel"]{display:none!important;visibility:hidden!important}
+[onclick*="openCmsModal"],[id*="cms"],[id*="admin"],[id*="dashboard"],[class*="cms-modal"],[class*="admin-panel"]{display:none!important;visibility:hidden!important}
 </style>
 <script>
-(function(){if(new URLSearchParams(window.location.search).get("admin")==="1"){const s=document.getElementById("visitor-hide-admin");if(s)s.remove();return;}const p=["لوحة تحكم","إدارة الموقع","تعديل الإعلان","تحديث الأرقام","نظام إدارة المحتوى"];document.querySelectorAll("button,a").forEach((el)=>{const t=(el.textContent||"").trim();const o=el.getAttribute("onclick")||"";if(o.includes("openCmsModal")||p.some((w)=>t.includes(w))){el.style.setProperty("display","none","important");}});})();
-</script> &lt;/body&gt;&lt;/html&gt;" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: transparent; color-scheme: dark; z-index: 2147483645; width: 572px; height: 78px; clip-path: path(&quot;M 3 3 H 559 V 65 H 3 Z&quot;);" data-nl-ready="1"></iframe></body></html>
+(function(){
+  if(new URLSearchParams(window.location.search).get("admin")==="1"){
+    var s=document.getElementById("visitor-hide-admin");
+    if(s)s.remove();
+    return;
+  }
+  var phrases=["لوحة تحكم","إدارة الموقع","تعديل الإعلان","تحديث الأرقام","نظام إدارة المحتوى","إضافة مشروع"];
+  document.querySelectorAll("button,a,div,span").forEach(function(el){
+    if(el.children.length>3)return;
+    var txt=(el.textContent||"").trim();
+    var clk=el.getAttribute("onclick")||"";
+    if(clk.indexOf("openCmsModal")!==-1||phrases.some(function(p){return txt.indexOf(p)!==-1;})){
+      el.style.setProperty("display","none","important");
+    }
+  });
+})();
+</script>
