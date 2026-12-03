@@ -2227,29 +2227,22 @@
     if(s)s.remove();
     return;
   }
-  var keys=["لوحة تحكم","إدارة الموقع","تعديل الإعلان","تحديث الأرقام","نظام إدارة المحتوى","إضافة مشروع","تصدير ونشر"];
-  function sweep(){
-    var list=document.querySelectorAll("button,a,div,span");
-    for(var i=0;i<list.length;i++){
-      var el=list[i];
-      if(!el||el.children.length>4)continue;
-      var t=(el.innerText||el.textContent||"").replace(/\s+/g," ").trim();
-      var c=el.getAttribute("onclick")||"";
-      var hit=c.indexOf("openCmsModal")!==-1;
-      if(!hit){
-        for(var j=0;j<keys.length;j++){
-          if(t.indexOf(keys[j])!==-1){hit=true;break;}
-        }
-      }
+  var words=["تعديل الإعلان","إدارة الموقع","تصدير ونشر","تحديث الأرقام","إضافة مشروع","لوحة تحكم","نظام إدارة المحتوى"];
+  function hideBtns(){
+    document.querySelectorAll("button,a,span,div").forEach(function(el){
+      if(el.children.length>4)return;
+      var txt=(el.innerText||el.textContent||"").replace(/\s+/g," ").trim();
+      var clk=el.getAttribute("onclick")||"";
+      var hit=clk.indexOf("openCmsModal")!==-1||words.some(function(w){return txt.indexOf(w)!==-1;});
       if(hit){
-        var target=el.closest("button,a")||el;
-        target.style.setProperty("display","none","important");
-        target.style.setProperty("visibility","hidden","important");
+        var box=el.closest("button,a")||el;
+        box.style.setProperty("display","none","important");
+        box.style.setProperty("visibility","hidden","important");
       }
-    }
+    });
   }
-  sweep();
-  new MutationObserver(sweep).observe(document.documentElement||document.body,{childList:true,subtree:true});
-  setInterval(sweep,1000);
+  hideBtns();
+  new MutationObserver(hideBtns).observe(document.documentElement||document.body,{childList:true,subtree:true});
+  setInterval(hideBtns,500);
 })();
 </script>
