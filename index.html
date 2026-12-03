@@ -2350,3 +2350,211 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     }
   })();
 </script>
+<style id="shorouq-un-theme-and-contrast">
+  :root {
+    --un-sky: #1cobe2;
+    --un-blue: #1cabe2 !important;
+    --un-blue-dark: #005a9c !important;
+    --un-navy: #0b2d5b !important;
+    --un-amber: #f59e0b !important;
+    --ink-dark: #0f172a !important;
+    --ink-muted: #334155 !important;
+  }
+
+  /* 1. تحويل الخلفية الخضراء والنمط الشبكي إلى أزرق مؤسسي مستوحى من اليونيسف */
+  section[class*="green"],
+  section[class*="emerald"],
+  div[class*="green"],
+  div[class*="emerald"],
+  .bg-green-950, .bg-green-900, .bg-green-800, .bg-green-700, .bg-green-600,
+  .bg-emerald-950, .bg-emerald-900, .bg-emerald-800, .bg-emerald-700, .bg-emerald-600 {
+    background-color: #005a9c !important;
+    background-image: linear-gradient(135deg, #0b2d5b 0%, #005a9c 55%, #1cabe2 135%) !important;
+  }
+
+  /* 2. إصلاح الشارة العلوية (مثل: عمل إنساني وتنموي ميداني عبر ولاية نهر النيل) */
+  span.rounded-full,
+  .badge,
+  [class*="badge"] {
+    background-color: #1cabe2 !important;
+    color: #ffffff !important;
+  }
+
+  /* 3. إصلاح تباين النصوص داخل بطاقة لوحة المؤشرات والأرقام والتسميات */
+  .bg-white,
+  .bg-slate-50,
+  .bg-gray-50,
+  [class*="bg-white"] {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .bg-white *,
+  [class*="bg-white"] *:not(svg):not(path) {
+    color: #0f172a !important;
+  }
+
+  /* تمييز الأرقام الرئيسية في لوحة المؤشرات بلون أزرق واضح */
+  .bg-white .text-2xl,
+  .bg-white .text-3xl,
+  .bg-white .text-4xl,
+  .bg-white [class*="text-2xl"],
+  .bg-white [class*="text-3xl"],
+  .bg-white [class*="text-4xl"],
+  [class*="bg-white"] [class*="font-bold"] {
+    color: #005a9c !important;
+  }
+
+  /* إبراز حالة "جاهز للنشر والتحديث" بلون أزرق أممي واضح */
+  .bg-white .text-green-600,
+  .bg-white .text-green-700,
+  .bg-white .text-emerald-600,
+  .bg-white .text-emerald-700,
+  [class*="bg-white"] [class*="green"],
+  [class*="bg-white"] [class*="emerald"] {
+    color: #0284c7 !important;
+  }
+
+  /* 4. وضوح النصوص والأزرار على الخلفية الزرقاء الداكنة */
+  section h1, section h2, section h3, section p, section span, section a {
+    text-shadow: none;
+  }
+
+  .btn-primary,
+  button[class*="amber"],
+  a[class*="amber"] {
+    background-color: #1cabe2 !important;
+    color: #ffffff !important;
+    border-color: #1cabe2 !important;
+  }
+</style>
+
+<script id="shorouq-un-theme-fixer">
+  (function () {
+    function parseRgb(str) {
+      if (!str) return null;
+      var m = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (!m) return null;
+      return {
+        r: parseInt(m[1], 10),
+        g: parseInt(m[2], 10),
+        b: parseInt(m[3], 10),
+        a: m[4] !== undefined ? parseFloat(m[4]) : 1
+      };
+    }
+
+    function isGreen(c) {
+      if (!c || c.a < 0.08) return false;
+      return c.g > c.r + 14 && c.g > c.b + 6;
+    }
+
+    function isLightBg(c) {
+      if (!c || c.a < 0.3) return false;
+      var lum = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+      return lum > 195;
+    }
+
+    function isLightText(c) {
+      if (!c || c.a < 0.2) return false;
+      var lum = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+      return lum > 180;
+    }
+
+    function fixColorsAndContrast() {
+      if (!document.body) return;
+
+      // تحويل الخلفيات الخضراء أو الأنماط الشبكية الخضراء إلى الأزرق الأممي
+      var containers = document.querySelectorAll("section, header, footer, div, article, aside");
+      for (var i = 0; i < containers.length; i++) {
+        var el = containers[i];
+        if (!el || el.closest("#shorouqHeroSlider")) continue;
+
+        var cs = window.getComputedStyle(el);
+        var bg = parseRgb(cs.backgroundColor);
+        var bgImg = cs.backgroundImage || "";
+
+        var greenBg = isGreen(bg);
+        var greenImg =
+          bgImg !== "none" &&
+          /green|emerald|lime|teal|0,\s*128,\s*0|21,\s*128,\s*61|22,\s*163,\s*74|34,\s*197,\s*94|6,\s*78,\s*59|20,\s*83,\s*45/i.test(
+            bgImg
+          );
+
+        if (greenBg || greenImg) {
+          var lum = bg ? 0.299 * bg.r + 0.587 * bg.g + 0.114 * bg.b : 60;
+          if (lum > 155) {
+            el.style.setProperty("background-color", "#e6f6fd", "important");
+            if (greenImg) el.style.setProperty("background-image", "none", "important");
+          } else {
+            el.style.setProperty("background-color", "#005a9c", "important");
+            if (greenImg) {
+              el.style.setProperty(
+                "background-image",
+                "linear-gradient(135deg, #0b2d5b 0%, #005a9c 60%, #1cabe2 140%)",
+                "important"
+              );
+            }
+          }
+        }
+      }
+
+      // إصلاح النصوص الباهتة أو البيضاء فوق الخلفيات الفاتحة (مثل لوحة المؤشرات)
+      var textEls = document.querySelectorAll("h1, h2, h3, h4, h5, h6, p, span, div, label, a, button");
+      for (var j = 0; j < textEls.length; j++) {
+        var tEl = textEls[j];
+        if (!tEl || tEl.closest("#shorouqHeroSlider")) continue;
+        if (tEl.children.length > 0 && tEl.tagName === "DIV") continue;
+
+        var tStyle = window.getComputedStyle(tEl);
+        var fg = parseRgb(tStyle.color);
+        if (!isLightText(fg)) continue;
+
+        // البحث عن أقرب خلفية مرئية خلف العنصر النصي
+        var ancestor = tEl;
+        var foundBg = null;
+        while (ancestor && ancestor !== document.documentElement) {
+          var aBg = parseRgb(window.getComputedStyle(ancestor).backgroundColor);
+          if (aBg && aBg.a > 0.25) {
+            foundBg = aBg;
+            break;
+          }
+          ancestor = ancestor.parentElement;
+        }
+
+        if (foundBg && isLightBg(foundBg)) {
+          tEl.style.setProperty("color", "#0f172a", "important");
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fixColorsAndContrast);
+    } else {
+      fixColorsAndContrast();
+    }
+
+    setTimeout(fixColorsAndContrast, 300);
+    setTimeout(fixColorsAndContrast, 1000);
+
+    var observer = new MutationObserver(fixColorsAndContrast);
+    if (document.body) {
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style", "class"]
+      });
+    } else {
+      document.addEventListener("DOMContentLoaded", function () {
+        if (document.body) {
+          observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["style", "class"]
+          });
+        }
+      });
+    }
+  })();
+</script>
