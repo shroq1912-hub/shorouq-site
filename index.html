@@ -2863,3 +2863,325 @@ if (new URLSearchParams(window.location.search).get("admin") === "1") {
     });
   })();
 </script>
+<style id="shorouq-shir-full-report-style">
+  /* إخفاء صورة توزيع الإغاثة القديمة المجاورة لمشروع شير */
+  #shorouqShareProjectSection .sh-share-media,
+  [data-project*="شير"] img[alt*="إغاثة"],
+  [data-project*="شير"] img[alt*="توزيع"],
+  [data-project*="share"] img[alt*="relief"],
+  [data-project*="share"] img[alt*="distribution"] {
+    display: none !important;
+  }
+
+  .sh-shir-report-wrap {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+    direction: rtl;
+  }
+
+  .sh-shir-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 5px solid #005a9c;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(11, 45, 91, 0.08);
+    color: #0f172a;
+  }
+
+  .sh-shir-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .sh-shir-badge {
+    display: inline-block;
+    background: #e6f6fd;
+    color: #005a9c;
+    border: 1px solid #7dd3fc;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .sh-shir-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-shir-sub {
+    margin: 4px 0 0 0;
+    font-size: 13.5px;
+    color: #475569;
+  }
+
+  .sh-shir-btn {
+    background: #005a9c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sh-shir-btn:hover {
+    background: #0b2d5b;
+  }
+
+  .sh-shir-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .sh-shir-kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .sh-shir-kpi-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: #005a9c;
+    line-height: 1.2;
+  }
+
+  .sh-shir-kpi-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 4px;
+  }
+
+  .sh-shir-kpi-note {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .sh-shir-details {
+    display: none;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .sh-shir-details.is-open {
+    display: block;
+  }
+
+  .sh-shir-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .sh-shir-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .sh-shir-box h4 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0b2d5b;
+  }
+
+  .sh-shir-box ul {
+    margin: 0;
+    padding-right: 18px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #1e293b;
+  }
+
+  .sh-shir-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 18px;
+  }
+
+  .sh-shir-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .sh-shir-table th,
+  .sh-shir-table td {
+    border: 1px solid #e2e8f0;
+    padding: 9px 10px;
+    text-align: right;
+  }
+
+  .sh-shir-table th {
+    background: #0b2d5b;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .sh-shir-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .sh-shir-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .sh-shir-gallery figure {
+    margin: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .sh-shir-gallery img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sh-shir-gallery figcaption {
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+</style>
+
+<script id="shorouq-shir-full-report-script">
+  (function () {
+    // يمكنك استبدال صور المعرض هنا بروابط Raw لصور التقرير المرفوعة في مستودع GitHub
+    var reportImages = [
+      {
+        src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-2.jpg.jfif",
+        caption: "مشروع شير (SHARE) — محلية المتمة (SBC والصحة والتغذية)"
+      },
+      {
+        src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-3.jpg.jfif",
+        caption: "بناء القدرات والتدريب الفني للكوادر الصحية والمجتمعية"
+      },
+      {
+        src: "https://raw.githubusercontent.com/shroq1912-hub/shorouq-site/main/hero-4.jpg.jfif",
+        caption: "المتابعة الإشرافية وتوثيق المؤشرات والتقارير الميدانية"
+      }
+    ];
+
+    var indicatorsRows = [
+      ["1", "اجتماع صياغة رسائل SBC", "اجتماع", "1", "1", "100%", "منجز"],
+      ["2", "تدريب فريق إذاعة شندي على رسائل SBC", "تدريب", "1", "1", "100%", "منجز"],
+      ["3", "تدريب كوادر التغذية في معالجة سوء التغذية الحاد المتوسط", "كادر", "20", "20", "100%", "منجز"],
+      ["4", "تدريب كوادر التحصين في التحصين الموسع", "كادر", "20", "20", "100%", "منجز"],
+      ["5", "تدريب القابلات في الصحة الإنجابية", "كادر", "10", "10", "100%", "منجز"],
+      ["6", "الزيارة الإشرافية الأولى", "زيارة", "1", "1", "100%", "منجز"],
+      ["7", "صرف حوافز 4 أشهر", "شهر", "4", "4", "100%", "منجز"],
+      ["8", "الزيارة الإشرافية الثانية", "زيارة", "1", "1", "100%", "منجز"],
+      ["9", "صرف حوافز 3 أشهر", "شهر", "3", "3", "100%", "منجز"]
+    ];
+
+    function removeReliefSideImage() {
+      var imgs = document.querySelectorAll("img");
+      imgs.forEach(function (img) {
+        var alt = (img.getAttribute("alt") || "").trim();
+        var src = (img.getAttribute("src") || "").trim();
+        var parentText = (img.parentElement ? img.parentElement.innerText || "" : "");
+        if (
+          /إغاثة|إغاثية|توزيع|relief|distribution/i.test(alt + " " + src) ||
+          (/شير|share/i.test(parentText) && /إغاث|توزيع|relief/i.test(alt))
+        ) {
+          var fig = img.closest("figure") || img;
+          fig.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      removeReliefSideImage();
+      if (document.getElementById("shorouqShirFullReport")) return;
+
+      var sec = document.createElement("section");
+      sec.id = "shorouqShirFullReport";
+      sec.className = "sh-shir-report-wrap";
+
+      var tableRowsHtml = indicatorsRows
+        .map(function (r) {
+          return (
+            "<tr>" +
+              "<td>" + r[0] + "</td>" +
+              "<td>" + r[1] + "</td>" +
+              "<td>" + r[2] + "</td>" +
+              "<td>" + r[3] + "</td>" +
+              "<td>" + r[4] + "</td>" +
+              "<td>" + r[5] + "</td>" +
+              "<td>" + r[6] + "</td>" +
+            "</tr>"
+          );
+        })
+        .join("");
+
+      var galleryHtml = reportImages
+        .map(function (item) {
+          return (
+            "<figure>" +
+              '<img src="' + item.src + '" alt="' + item.caption + '">' +
+              "<figcaption>" + item.caption + "</figcaption>" +
+            "</figure>"
+          );
+        })
+        .join("");
+
+      sec.innerHTML =
+        '<div class="sh-shir-card">' +
+          '<div class="sh-shir-top">' +
+            "<div>" +
+              '<span class="sh-shir-badge">تقرير إنجاز مقدَّم إلى المانح • أكتوبر 2026</span>' +
+              '<h3 class="sh-shir-title">تقرير إنجاز مشروع شير (SHARE) — محلية المتمة</h3>' +
+              '<p class="sh-shir-sub">تنفيذ: منظمة شروق للتميز | المحاور: SBC · الصحة · التغذية · التحصين · الصحة الإنجابية</p>' +
+            "</div>" +
+            '<button type="button" class="sh-shir-btn" id="shToggleShirFullReportBtn">عرض تفاصيل التقرير والجدول</button>' +
+          "</div>" +
+          '<div class="sh-shir-kpis">' +
+            '<div class="sh-shir-kpi"><div class="sh-shir-kpi-num">100%</div><div class="sh-shir-kpi-label">متوسط نسبة الإنجاز</div><div class="sh-shir-kpi-note">9 / 9 أنشطة مكتملة</div></div>' +
+            '<div class="sh-shir-kpi"><div class="sh-shir-kpi-num">60</div><div class="sh-shir-kpi-label">كادراً مجتمعياً مدرَّباً</div><div class="sh-shir-kpi-note">في تغيير السلوك SBC</div></div>' +
+            '<div class="sh-shir-kpi"><div class="sh-shir-kpi-num">20 + 20</div><div class="sh-shir-kpi-label">التغذية والتحصين</div><div class="sh-shir-kpi-note">20 تغذية · 20 تحصين موسع</div></div>' +
+            '<div class="sh-shir-kpi"><div class="sh-shir-kpi-num">10</div><div class="sh-shir-kpi-label">القابلات</div><div class="sh-shir-kpi-note">الصحة الإنجابية</div></div>' +
+            '<div class="sh-shir-kpi"><div class="sh-shir-kpi-num">2</div><div class="sh-shir-kpi-label">زيارات إشرافية</div><div class="sh-shir-kpi-note">وصرف حوافز (4 أشهر + 3 أشهر)</div></div>' +
+          "</div>" +
+          '<p style="margin:0 0 12px 0;font-size:14.5px;line-height:1.75;color:#1e293b;">' +
+            "يركّز مشروع شير على دعم تغيير السلوك الاجتماعي (SBC) وتعزيز خدمات الصحة والتغذية على مستوى المجتمع في محلية المتمة بولاية نهر النيل، بالشراكة مع إذاعة شندي لبث الرسائل التوعوية، مع توثيق ومتابعة دقيقة عبر تقارير ومؤشرات الأداء." +
+          "</p>" +
+          '<div class="sh-shir-gallery">' + galleryHtml + "</div>" +
+          '<div class="sh-shir-details" id="shShirFullReportDetails">' +
+            '<div class="sh-shir-grid-2">' +
+              '<div class="sh-shir-box">' +
+                "<h4>منهجية التنفيذ والمكوّنات الثلاثة</h4>" +
+                "<ul>" +
+                  "<li><strong>1. صياغة الرسائل (نشاط واحد):</strong> اجتماع صياغة رسائل SBC لتوحيد المحتوى الموجّه للمجتمع قبل التدريب والبث.</li>" +
+                  "<li><strong>2. بناء القدرات (4 أنشطة):</strong> تدريب كوادر مجتمعية وفنية وتدريب فريق إذاعة شندي لبث الرسائل.</li>" +
+                  "<li><strong>3. المتابعة والدعم (4 أنشطة):</strong> زيارتان إشرافيتان وصرف حوافز الكوادر لضمان الاستمرارية.</li>" +
+                "</ul>" +
